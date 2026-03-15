@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebServers">
+    <option name="servers">
+      <webServer id="9f537db6-c7a4-428f-bd8a-9c2b6b2ed7f2" name="QRMezy-API-FTP" url="http://82.180.131.3">
+        <fileTransfer host="82.180.131.3" port="21">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" keepAliveTimeout="0" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+      <webServer id="8c0b288f-60e5-4887-832c-a42e59ff89a6" name="QRMezy-API-FTPS">
+        <fileTransfer accessType="FTPS" port="21">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" keepAliveTimeout="0" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+      <webServer id="f43e1538-7407-4f03-aeef-1abfc4963e4c" name="QRMezy-API-SFTP">
+        <fileTransfer accessType="SFTP" host="82.180.131.3" port="222" sshConfigId="b6ae8eb8-5b5e-4d3c-aca5-96431ee8adcc" sshConfig="virologyst@82.180.131.3:222 key" keyPair="true">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" keepAliveTimeout="0" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+    </option>
+  </component>
+</project>

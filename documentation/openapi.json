@@ -1,0 +1,1265 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.1",
+    "title": "QMMA API",
+    "description": "This API provides access to the QMMA Artifact Database."
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Enter JWT Bearer token **_only_**"
+      }
+    },
+    "schemas": {
+      "InvalidYearFormat": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "boolean",
+            "example": "true"
+          },
+          "message": {
+            "type": "string",
+            "example": "Invalid year format. Format must be yyyy."
+          }
+        }
+      },
+      "MissingAuthHeader": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "boolean",
+            "example": "true"
+          },
+          "message": {
+            "type": "string",
+            "example": "Authorization header is malformed"
+          }
+        }
+      },
+      "MissingAuthHeader2": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "boolean",
+            "example": "true"
+          },
+          "message": {
+            "type": "string",
+            "example": "Authorization header ('Bearer token') not found"
+          }
+        }
+      },
+      "TokenExpired": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "boolean",
+            "example": "true"
+          },
+          "message": {
+            "type": "string",
+            "example": "JWT token has expired"
+          }
+        }
+      },
+      "InvalidJWT": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "boolean",
+            "example": "true"
+          },
+          "message": {
+            "type": "string",
+            "example": "Invalid JWT token"
+          }
+        }
+      },
+      "ValidatedUser": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "boolean",
+            "example": "false"
+          },
+          "message": {
+            "type": "object",
+            "example": {
+              "email": "mike@gmail.com",
+              "firstName": "Michael",
+              "lastName": "Jordan",
+              "dob": "1963-02-17",
+              "address": "123 Fake Street, Springfield"
+            }
+          }
+        }
+      },
+      "UpdatedUser": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "boolean",
+            "example": "false"
+          },
+          "message": {
+            "type": "object",
+            "example": {
+              "email": "mike@gmail.com",
+              "firstName": "Michael",
+              "lastName": "Jordan",
+              "dob": "1963-02-17",
+              "address": "123 Fake Street, Springfield"
+            }
+          }
+        }
+      },
+      "InValidatedUser": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "boolean",
+            "example": "false"
+          },
+          "message": {
+            "type": "object",
+            "example": {
+              "email": "mike@gmail.com",
+              "firstName": "Michael",
+              "lastName": "Jordan"
+            }
+          }
+        }
+      },
+      "InvalidPageFormat": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "boolean",
+            "example": "true"
+          },
+          "message": {
+            "type": "string",
+            "example": "Invalid page format. page must be a number."
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/user/register": {
+      "post": {
+        "tags": [
+          "User Registration"
+        ],
+        "summary": "Registers a new user and creates a profile.",
+        "description": "Creates a new user with their profile and returns tokens for authentication. Ensures the email is unique, and the password meets complexity requirements.",
+        "operationId": "registerUser",
+        "requestBody": {
+          "description": "Registration data for creating a new user.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password", "firstName", "lastName", "dateOfBirth"],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "example": "jane.doe@example.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password",
+                    "example": "SecureP@ssw0rd!"
+                  },
+                  "firstName": {
+                    "type": "string",
+                    "example": "Jane"
+                  },
+                  "lastName": {
+                    "type": "string",
+                    "example": "Doe"
+                  },
+                  "dateOfBirth": {
+                    "type": "string",
+                    "format": "date",
+                    "example": "1990-01-01"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User and profile created successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "User and profile created. log user in"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "jane.doe@example.com"
+                    },
+                    "username": {
+                      "type": "string",
+                      "example": "jane.doe@example.com"
+                    },
+                    "user_name": {
+                      "type": "string",
+                      "example": "Jane"
+                    },
+                    "user_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "display_name": {
+                      "type": "string",
+                      "example": "JaneD"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request due to incomplete request body or validation failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request body incomplete, both email and password are required"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Password does not meet the complexity requirements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Password does not meet the requirements. It must contain at least 8 characters, including uppercase and lowercase letters, a number, and a special character."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict - user already exists.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "User already exists"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error when attempting to create a user.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Error creating user and profile: [error message]"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/{email}/profile ": {
+      "get": {
+        "tags": [
+          "Profile"
+        ],
+        "description": "Returns a User's profile information as a JSON object that matched the provided email. If the provided bearer token is issue to to requester then the complete profile is retireved.",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "path",
+            "description": "The user's email address",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "An object containing data about another user. If the user requests a profile with an email to which the bearer token is NOT issued, the object returned will not have the DOB or Address fields.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidatedUser"
+                    },
+                    {
+                      "$ref": "#/components/schemas/InValidatedUser"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorised. Click on 'Schema' below to see the possible error responses.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/MissingAuthHeader"
+                    },
+                    {
+                      "$ref": "#/components/schemas/MissingAuthHeader2"
+                    },
+                    {
+                      "$ref": "#/components/schemas/TokenExpired"
+                    },
+                    {
+                      "$ref": "#/components/schemas/InvalidJWT"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": "true"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "User not found"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "example": "Too many requests, please try again later."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/{email}/profile": {
+      "put": {
+        "tags": [
+          "Profile"
+        ],
+        "description": "Updates a User's profile information with a JSON object.",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "path",
+            "description": "The user's email address",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "An object containing the email and password of the user to be registered.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "firstName": {
+                    "type": "string",
+                    "example": "Michael"
+                  },
+                  "lastName": {
+                    "type": "string",
+                    "example": "Jordan"
+                  },
+                  "dob": {
+                    "type": "string",
+                    "example": "1963-02-17"
+                  },
+                  "address": {
+                    "type": "string",
+                    "example": "123 Fake Street, Springfield"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "An object containing updated information from the user's profile.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/UpdatedUser"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorised. Click on 'Schema' below to see the possible error responses.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/MissingAuthHeader"
+                    },
+                    {
+                      "$ref": "#/components/schemas/MissingAuthHeader2"
+                    },
+                    {
+                      "$ref": "#/components/schemas/TokenExpired"
+                    },
+                    {
+                      "$ref": "#/components/schemas/InvalidJWT"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": "true"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": "true"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "User not found"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "example": "Too many requests, please try again later."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/login": {
+      "post": {
+        "description": "Log in to an existing user account using either an email or phone number. A request body containing the user identifier and password must be sent. Allows requesting a long expiry or custom expiry for tokens.",
+        "tags": [
+          "Authentication"
+        ],
+        "requestBody": {
+          "description": "The credentials of the user to log in along with optional token expiry settings.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "identifier": {
+                    "type": "string",
+                    "description": "The email or phone number of the user.",
+                    "example": "mike@gmail.com or +1234567890"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "password"
+                  },
+                  "longExpiry": {
+                    "type": "boolean",
+                    "example": false,
+                    "description": "Flag to request tokens with long expiry. For development use only."
+                  },
+                  "bearerExpiresInSeconds": {
+                    "type": "number",
+                    "example": 600,
+                    "description": "Custom expiry time for the bearer token in seconds."
+                  },
+                  "refreshExpiresInSeconds": {
+                    "type": "number",
+                    "example": 86400,
+                    "description": "Custom expiry time for the refresh token in seconds."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Log in successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Login successful"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "mike@gmail.com"
+                    },
+                    "username": {
+                      "type": "string",
+                      "example": "Mike"
+                    },
+                    "user_name": {
+                      "type": "string",
+                      "example": "Mike Johnson"
+                    },
+                    "phone_number": {
+                      "type": "string",
+                      "example": "+1234567890"
+                    },
+                    "user_id": {
+                      "type": "string",
+                      "example": "uuid"
+                    },
+                    "profile_id": {
+                      "type": "string",
+                      "example": "profile_uuid"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Log in successful using older style password. Password will be updated to new encryption.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Login successful"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "mike@gmail.com"
+                    },
+                    "username": {
+                      "type": "string",
+                      "example": "Mike"
+                    },
+                    "user_name": {
+                      "type": "string",
+                      "example": "Mike Johnson"
+                    },
+                    "phone_number": {
+                      "type": "string",
+                      "example": "+1234567890"
+                    },
+                    "user_id": {
+                      "type": "string",
+                      "example": "uuid"
+                    },
+                    "profile_id": {
+                      "type": "string",
+                      "example": "profile_uuid"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid log in request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request body incomplete, both identifier and password are required"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Log in failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Incorrect identifier or password"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Account locked due to too many failed login attempts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Account locked due to too many failed login attempts. Please try again later."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error in database query or internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Error in database query"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/logout": {
+      "post": {
+        "description": "Log the user out, invalidating the refresh token",
+        "tags": [
+          "Authentication"
+        ],
+        "requestBody": {
+          "description": "The refresh token",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "refreshToken": {
+                    "type": "string",
+                    "example": "ajsonwebtoken"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Token successfully invalidated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Token successfully invalidated"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid refresh request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": "true"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request body incomplete, refresh token required"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorised. Click on 'Schema' below to see the possible error responses.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenExpired"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "example": "Too many requests, please try again later."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/student/certModules": {
+      "post": {
+        "description": "Fetch modules associated with a specific certificate ID. Requires a valid Bearer token for authorization.",
+        "tags": [
+          "Student"
+        ],
+        "requestBody": {
+          "description": "The ID of the certificate to fetch associated class modules.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The ID from the certCustom table to identify the certificate.",
+                    "example": "cert123"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved class modules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ApprenticeModsID": {
+                      "type": "string",
+                      "example": "mod123"
+                    },
+                    "certID": {
+                      "type": "string",
+                      "example": "cert123"
+                    },
+                    "modID": {
+                      "type": "string",
+                      "example": "module1"
+                    },
+                    "deliveryModes": {
+                      "type": "string",
+                      "example": "Online"
+                    },
+                    "assessorId": {
+                      "type": "string",
+                      "example": "assessor123"
+                    },
+                    "expectedStartDate": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2023-01-01T00:00:00Z"
+                    },
+                    "actualStartDate": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2023-01-02T00:00:00Z"
+                    },
+                    "expectedEndDate": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2023-06-01T00:00:00Z"
+                    },
+                    "actualEndDate": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2023-06-02T00:00:00Z"
+                    },
+                    "assessmentReleaseDate": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2023-06-03T00:00:00Z"
+                    },
+                    "assessmentFeedback": {
+                      "type": "string",
+                      "example": "Excellent"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorised - No token provided or invalid token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Unauthorised - No token provided."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Could not find the modules associated with this Certificate",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Could not find the modules associated with this Certificate"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error in database query or internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Query to find the modules associated with this Certificate failed"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/student/assessQuestions": {
+      "post": {
+        "description": "Fetch assessment questions for a given module ID. Requires a valid Bearer token for authorization.",
+        "tags": [
+          "Student"
+        ],
+        "requestBody": {
+          "description": "The ID of the module to fetch associated assessment questions.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "modID": {
+                    "type": "string",
+                    "description": "The module ID from the assessments table to identify the assessment questions.",
+                    "example": "module123"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved assessment questions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "assessmentsId": {
+                      "type": "integer",
+                      "example": "123"
+                    },
+                    "moduleId": {
+                      "type": "integer",
+                      "example": "123"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "example": "1"
+                    },
+                    "minorVersion": {
+                      "type": "integer",
+                      "example": "0"
+                    },
+                    "section": {
+                      "type": "integer",
+                      "example": "1"
+                    },
+                    "questionNum": {
+                      "type": "integer",
+                      "example": "23"
+                    },
+                    "QType": {
+                      "type": "integer",
+                      "example": "-1"
+                    },
+                    "question": {
+                      "type": "string",
+                      "example": "this is the question that the person needs to answer"
+                    },
+                    "c1": {
+                      "type": "string",
+                      "example": "this is the first of the options that a person may have to choose from.  There may also be another couple of fields that are retrieved"
+                    },
+                    "c2": {
+                      "type": "string",
+                      "example": "as summarised by Chat GPT. A complete soliloquy"
+                    },
+                    "c20": {
+                      "type": "string",
+                      "example": "all the rest are the same and it is rare that you would get to the full 20 of these"
+                    }
+                  }
+                }
+              }
+            }
+          },
+
+          "401": {
+            "description": "Unauthorised - No token provided or invalid token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Unauthorised - No token provided."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied. Specific user types only.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Access denied. Admins only."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No entries found matching the criteria.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "No entries found matching the criteria."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error retrieving data from the database",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Error retrieving data from the database"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/student/studentAnswer": {
+      "post": {
+        "description": "Submits a student's answer along with associated apprentice module ID. Requires a valid Bearer token for authorization. The student's ID, trainer's ID, authoriser ID, and assessor ID are automatically resolved and appended to the posted data.",
+        "tags": ["Student"],
+        "requestBody": {
+          "description": "Student's answer and associated apprentice module ID.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "postedData": {
+                    "type": "object",
+                    "required": ["ApprenticeModsID"],
+                    "properties": {
+                      "ApprenticeModsID": {
+                        "type": "string",
+                        "description": "The ID of the apprentice module associated with the student's answer.",
+                        "example": "mod123"
+                      },
+                      "answerDetails": {
+                        "type": "string",
+                        "description": "Detailed answer provided by the student.",
+                        "example": "This is a detailed answer..."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Entry created successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Entry created successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorised - No token provided or invalid token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Unauthorised - No token provided."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error inserting into database.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Error inserting into database"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+
+
+  }
+}

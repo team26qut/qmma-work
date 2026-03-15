@@ -1,0 +1,7 @@
+{
+  "watch": ["routes", "services", "system", "middleware", "peerRoutes", "database"],
+  "ext": "js,json",
+  "ignore": ["**/*.test.js", "node_modules", "data"],
+  "exec": "node ./bin/www",
+  "delay": "100ms"
+}
