@@ -4,7 +4,6 @@ import jwt from 'jsonwebtoken';
 
 import {
     env,
-    user,
     axios,
     color,
     s3,crypto,
