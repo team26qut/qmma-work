@@ -22,7 +22,7 @@ const WHITELIST = [
 
 export async function authGuard(req, res, next) {
 
-    const testing = true
+    const testing = false
 
     if (testing) console.log('Request Body at Auth: ', req.body)
 
