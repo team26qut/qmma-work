@@ -328,6 +328,56 @@ router.post('/heartbeat', async function (req, res) {
 
 // NOTES:
 
+// ──────────────────────────────────────────────────────── END ────────────────────────────────────────────────────────
+
+router.get('/health', async function (req, res) {
+
+    /* #swagger.tags = ['System']
+       #swagger.description = 'POST endpoint to check if the API is running and generate an encryption key'*/
+    /* #swagger.responses[200] = {
+        description: 'API is running',
+        schema: {
+            error: false,
+            key: 'string'
+        }
+    } */
+
+    const underConstruction = false;
+
+    // ───── Testing ─────
+
+    print("System Health Endpoint hit");
+
+    if (underConstruction) {
+        return res.status(RC.OK).json({
+            msg: 'ENDPOINT UNDER CONSTRUCTION'
+        });
+    }
+
+    // ──── End Testing ────
+
+    try {
+
+        respond.ok(res, {
+            status: "ok",
+            uptime: process.uptime(),
+            timestamp: new Date().toISOString()
+        } )
+
+    } catch (error) {
+
+        await respond.error(req, res, error);
+
+    }
+});
+
+// BUGS:
+
+// TODO:
+
+// NOTES:
+
+
 // ──────────────────────────────────────────────────────── Export ─────────────────────────────────────────────────────
 
 // noinspection JSUnusedGlobalSymbols
