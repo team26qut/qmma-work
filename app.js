@@ -111,6 +111,15 @@ app.get('/qmma/*', (req, res) => {
     res.sendFile(join(__dirname, 'public/react-mini/index.html'));
 });
 
+// ───── Health (no auth) ─────
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status: "ok",
+        uptime: process.uptime(),
+        timestamp: new Date().toISOString()
+    });
+});
+
 // ───── Dynamic Public Routes Loader ─────
 void loadRoutes(app, join(__dirname, 'routes'));
 // const apiRouter = express.Router();

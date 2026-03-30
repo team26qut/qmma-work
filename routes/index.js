@@ -69,7 +69,8 @@ export async function loadRoutes(app, routesDir) {
         }
 
         if (testing) console.log(`Mounting ${file} from ${filePath} → ${basePath}`);
-        app.use(basePath, router);
+        // app.use(basePath, router);
+        app.use(`/api${basePath}`, router);
 
         // Drill down into the router stack
         try {
