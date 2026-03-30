@@ -103,33 +103,18 @@ app.set('views', join(__dirname, 'views'));
 app.set('view engine', 'pug');
 
 // ───── Static Files and React Endpoints ─────
-app.use(express.static(join(__dirname, 'public')));
-app.use('/qmma', express.static(join(__dirname, 'public/react-mini')));
-
-// If the user hits /qmma (or any subroute), send back React's index.html
-app.get('/*', (req, res) => {
-    res.sendFile(join(__dirname, 'public/react-mini/index.html'));
-});
-
-// // ───── Static Files and React Endpoints ─────
 // app.use(express.static(join(__dirname, 'public')));
-// app.use(express.static(join(__dirname, 'public/react-mini')));
+// app.use('/qmma', express.static(join(__dirname, 'public/react-mini')));
 //
-// // Serve React app for non-API routes
-// app.get('*', (req, res, next) => {
-//     // Allow API + system routes to pass through
-//     if (
-//         req.path.startsWith('/docs') ||
-//         req.path.startsWith('/health') ||
-//         req.path.startsWith('/data') ||
-//         req.path.startsWith('/system') ||
-//         req.path.startsWith('/socket.io')
-//     ) {
-//         return next();
-//     }
-//
-//     return res.sendFile(join(__dirname, 'public/react-mini/index.html'));
+// // If the user hits /qmma (or any subroute), send back React's index.html
+// app.get('/*', (req, res) => {
+//     res.sendFile(join(__dirname, 'public/react-mini/index.html'));
 // });
+
+const reactPath = join(__dirname, 'public/react-mini');
+
+// Serve static assets
+app.use(express.static(reactPath));
 
 // Healthcheck endpoint for container orchestration
 app.get("/health", (req, res) => {
@@ -141,10 +126,13 @@ app.get("/health", (req, res) => {
 });
 
 // ───── Dynamic Public Routes Loader ─────
-void loadRoutes(app, join(__dirname, 'routes'));
+// void loadRoutes(app, join(__dirname, 'routes'));
 
-// ───── Dynamic Private Routes Loader ─────
-if ( process.env.DEV_MODE ) { void loadRoutes(app, join(__dirname, 'peerRoutes' ));}
+const apiRouter = express.Router();
+
+await loadRoutes(apiRouter, join(__dirname, 'routes'));
+
+app.use('/api', authGuard, apiRouter);
 
 // ───── Context ─────
 app.use((req, res, next) => {

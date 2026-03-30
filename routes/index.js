@@ -24,7 +24,7 @@ const IGNORE = new Set([
 
 /**
  * Dynamically load and mount route files into the Express app
- * @param {import("express").Express} app
+ * @param {import("express").Express | import("express").Router} app
  * @param {string} routesDir
  */
 export async function loadRoutes(app, routesDir) {
