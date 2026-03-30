@@ -104,10 +104,10 @@ app.set('view engine', 'pug');
 
 // ───── Static Files and React Endpoints ─────
 app.use(express.static(join(__dirname, 'public')));
-app.use('/qmma', express.static(join(__dirname, 'public/react-mini')));
+app.use('/', express.static(join(__dirname, 'public/react-mini')));
 
 // If the user hits /qmma (or any subroute), send back React's index.html
-app.get('/qmma/*', (req, res) => {
+app.get('/*', (req, res) => {
     res.sendFile(join(__dirname, 'public/react-mini/index.html'));
 });
 
