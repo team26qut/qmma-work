@@ -153,6 +153,9 @@ app.get("/health", (req, res) => {
 const apiRouter = express.Router();
 await loadRoutes(apiRouter, join(__dirname, 'routes'));
 
+// app.use('/api', apiRouter);
+app.use('/api', authGuard, apiRouter);
+
 // ───── Context ─────
 app.use((req, res, next) => {
     context.run({}, () => next());
@@ -172,12 +175,12 @@ app.use(cookieParser());
 app.use(bodyParser.json());
 
 // ───── Route Protection ─────
-app.use((req, res, next) => {
-    if (req.path.startsWith('/socket.io')) {
-        return next();
-    }
-    return authGuard(req, res, next);
-});
+// app.use((req, res, next) => {
+//     if (req.path.startsWith('/socket.io')) {
+//         return next();
+//     }
+//     return authGuard(req, res, next);
+// });
 
 // ───── Logging Setup ─────
 const logDirectory = join(__dirname, 'logs');
