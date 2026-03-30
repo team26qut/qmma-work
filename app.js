@@ -102,34 +102,34 @@ app.use('/docs', swaggerUI.serve, swaggerUI.setup(doc));
 app.set('views', join(__dirname, 'views'));
 app.set('view engine', 'pug');
 
-// // ───── Static Files and React Endpoints ─────
-// app.use(express.static(join(__dirname, 'public')));
-// app.use('/qmma', express.static(join(__dirname, 'public/react-mini')));
-//
-// // If the user hits /qmma (or any subroute), send back React's index.html
-// app.get('/qmma/*', (req, res) => {
-//     res.sendFile(join(__dirname, 'public/react-mini/index.html'));
-// });
-
 // ───── Static Files and React Endpoints ─────
 app.use(express.static(join(__dirname, 'public')));
-app.use(express.static(join(__dirname, 'public/react-mini')));
+app.use('/qmma', express.static(join(__dirname, 'public/react-mini')));
 
-// Serve React app for non-API routes
-app.get('*', (req, res, next) => {
-    // Allow API + system routes to pass through
-    if (
-        req.path.startsWith('/docs') ||
-        req.path.startsWith('/health') ||
-        req.path.startsWith('/data') ||
-        req.path.startsWith('/system') ||
-        req.path.startsWith('/socket.io')
-    ) {
-        return next();
-    }
-
-    return res.sendFile(join(__dirname, 'public/react-mini/index.html'));
+// If the user hits /qmma (or any subroute), send back React's index.html
+app.get('/*', (req, res) => {
+    res.sendFile(join(__dirname, 'public/react-mini/index.html'));
 });
+
+// // ───── Static Files and React Endpoints ─────
+// app.use(express.static(join(__dirname, 'public')));
+// app.use(express.static(join(__dirname, 'public/react-mini')));
+//
+// // Serve React app for non-API routes
+// app.get('*', (req, res, next) => {
+//     // Allow API + system routes to pass through
+//     if (
+//         req.path.startsWith('/docs') ||
+//         req.path.startsWith('/health') ||
+//         req.path.startsWith('/data') ||
+//         req.path.startsWith('/system') ||
+//         req.path.startsWith('/socket.io')
+//     ) {
+//         return next();
+//     }
+//
+//     return res.sendFile(join(__dirname, 'public/react-mini/index.html'));
+// });
 
 // Healthcheck endpoint for container orchestration
 app.get("/health", (req, res) => {
