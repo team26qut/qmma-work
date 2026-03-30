@@ -79,12 +79,10 @@ export const corsOptions = {
 };
 
 app.use((req, res, next) => {
-
     // Let socket.io handle its own CORS and preflight
     if (req.path.startsWith('/socket.io')) {
         return next();
     }
-
     return cors(corsOptions)(req, res, next);
 });
 
@@ -103,13 +101,18 @@ app.set('views', join(__dirname, 'views'));
 app.set('view engine', 'pug');
 
 // ───── Static Files and React Endpoints ─────
-app.use(express.static(join(__dirname, 'public')));
-app.use('/', express.static(join(__dirname, 'public/react-mini')));
+// app.use(express.static(join(__dirname, 'public')));
+// app.use('/', express.static(join(__dirname, 'public/react-mini')));
 
 // If the user hits /qmma (or any subroute), send back React's index.html
-app.get('/*', (req, res) => {
-    res.sendFile(join(__dirname, 'public/react-mini/index.html'));
-});
+// app.get('/qmma/*', (req, res) => {
+//     res.sendFile(join(__dirname, 'public/react-mini/index.html'));
+// });
+
+const reactPath = join(__dirname, 'public/react-mini');
+
+// Serve React assets ONLY
+app.use(express.static(reactPath));
 
 // ───── Health (no auth) ─────
 app.get("/health", (req, res) => {
@@ -216,6 +219,10 @@ app.use(
 // app.get('*', (req, res) => {
 //     res.sendFile(join(reactPath, 'index.html'));
 // });
+
+app.get('*', (req, res) => {
+    res.sendFile(join(__dirname, 'public/react-mini/index.html'));
+});
 
 // ───── 404 Handler ─────
 /**
