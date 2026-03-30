@@ -11,11 +11,12 @@ const API_KEY = env.API_KEY;
 
 const WHITELIST = [
     "/health",
+    "/api/system/health",
     "/public/",
-    "/user/register",
-    "/user/login",
-    "/system/heartbeat",
-    "/errors/logError",
+    "/api/user/register",
+    "/api/user/login",
+    "/api/system/heartbeat",
+    "/api/errors/logError",
     "/docs",
     "/docs/",
 ];
