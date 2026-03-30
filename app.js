@@ -103,58 +103,15 @@ app.set('views', join(__dirname, 'views'));
 app.set('view engine', 'pug');
 
 // ───── Static Files and React Endpoints ─────
-// app.use(express.static(join(__dirname, 'public')));
-// app.use('/qmma', express.static(join(__dirname, 'public/react-mini')));
-//
+app.use(express.static(join(__dirname, 'public')));
+app.use('/qmma', express.static(join(__dirname, 'public/react-mini')));
+
 // // If the user hits /qmma (or any subroute), send back React's index.html
-// app.get('/*', (req, res) => {
-//     res.sendFile(join(__dirname, 'public/react-mini/index.html'));
-// });
-
-// ===========
-
-// const reactPath = join(__dirname, 'public/react-mini');
-//
-// // Serve static assets
-// app.use(express.static(reactPath));
-//
-// // Healthcheck endpoint for container orchestration
-// app.get("/health", (req, res) => {
-//     res.status(200).json({
-//         status: "ok",
-//         uptime: process.uptime(),
-//         timestamp: new Date().toISOString()
-//     });
-// });
-
-// ───── Dynamic Public Routes Loader ─────
-// // void loadRoutes(app, join(__dirname, 'routes'));
-// const apiRouter = express.Router();
-// await loadRoutes(apiRouter, join(__dirname, 'routes'));
-// app.use('/api', authGuard, apiRouter);
-
-// ===========
-
-const reactPath = join(__dirname, 'public/react-mini');
-
-// 1. Static React assets
-app.use(express.static(reactPath));
-
-// 2. Health (no auth)
-app.get("/health", (req, res) => {
-    res.status(200).json({
-        status: "ok",
-        uptime: process.uptime(),
-        timestamp: new Date().toISOString()
-    });
+app.get('/qmma/*', (req, res) => {
+    res.sendFile(join(__dirname, 'public/react-mini/index.html'));
 });
 
-// 3. API router
-const apiRouter = express.Router();
-await loadRoutes(apiRouter, join(__dirname, 'routes'));
 
-// app.use('/api', apiRouter);
-app.use('/api', authGuard, apiRouter);
 
 // ───── Context ─────
 app.use((req, res, next) => {
@@ -175,12 +132,12 @@ app.use(cookieParser());
 app.use(bodyParser.json());
 
 // ───── Route Protection ─────
-// app.use((req, res, next) => {
-//     if (req.path.startsWith('/socket.io')) {
-//         return next();
-//     }
-//     return authGuard(req, res, next);
-// });
+app.use((req, res, next) => {
+    if (req.path.startsWith('/socket.io')) {
+        return next();
+    }
+    return authGuard(req, res, next);
+});
 
 // ───── Logging Setup ─────
 const logDirectory = join(__dirname, 'logs');
@@ -243,9 +200,9 @@ app.use(
     })
 );
 
-app.get('*', (req, res) => {
-    res.sendFile(join(reactPath, 'index.html'));
-});
+// app.get('*', (req, res) => {
+//     res.sendFile(join(reactPath, 'index.html'));
+// });
 
 // ───── 404 Handler ─────
 /**
