@@ -30,12 +30,12 @@ import { loadRoutes } from './routes/index.js';
 // ───── App & DB Setup ─────
 const app = express();
 
-app.use((req, res, next) => {
-    if (req.path.startsWith('/socket.io')) {
-        console.log('HIT SOCKET.IO PATH', req.method, req.originalUrl);
-    }
-    next();
-});
+// app.use((req, res, next) => {
+//     if (req.path.startsWith('/socket.io')) {
+//         console.log('HIT SOCKET.IO PATH', req.method, req.originalUrl);
+//     }
+//     next();
+// });
 
 // Explicit whitelisted domain CORS approval with wildcard subdomains
 const whiteList = [
@@ -111,12 +111,36 @@ app.set('view engine', 'pug');
 //     res.sendFile(join(__dirname, 'public/react-mini/index.html'));
 // });
 
+// ===========
+
+// const reactPath = join(__dirname, 'public/react-mini');
+//
+// // Serve static assets
+// app.use(express.static(reactPath));
+//
+// // Healthcheck endpoint for container orchestration
+// app.get("/health", (req, res) => {
+//     res.status(200).json({
+//         status: "ok",
+//         uptime: process.uptime(),
+//         timestamp: new Date().toISOString()
+//     });
+// });
+
+// ───── Dynamic Public Routes Loader ─────
+// // void loadRoutes(app, join(__dirname, 'routes'));
+// const apiRouter = express.Router();
+// await loadRoutes(apiRouter, join(__dirname, 'routes'));
+// app.use('/api', authGuard, apiRouter);
+
+// ===========
+
 const reactPath = join(__dirname, 'public/react-mini');
 
-// Serve static assets
+// 1. Static React assets
 app.use(express.static(reactPath));
 
-// Healthcheck endpoint for container orchestration
+// 2. Health (no auth)
 app.get("/health", (req, res) => {
     res.status(200).json({
         status: "ok",
@@ -125,14 +149,9 @@ app.get("/health", (req, res) => {
     });
 });
 
-// ───── Dynamic Public Routes Loader ─────
-// void loadRoutes(app, join(__dirname, 'routes'));
-
+// 3. API router
 const apiRouter = express.Router();
-
 await loadRoutes(apiRouter, join(__dirname, 'routes'));
-
-app.use('/api', authGuard, apiRouter);
 
 // ───── Context ─────
 app.use((req, res, next) => {
@@ -220,6 +239,10 @@ app.use(
         skip: skipNoisyEndpoints
     })
 );
+
+app.get('*', (req, res) => {
+    res.sendFile(join(reactPath, 'index.html'));
+});
 
 // ───── 404 Handler ─────
 /**
