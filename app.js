@@ -106,12 +106,16 @@ app.set('view engine', 'pug');
 app.use(express.static(join(__dirname, 'public')));
 app.use('/qmma', express.static(join(__dirname, 'public/react-mini')));
 
-// // If the user hits /qmma (or any subroute), send back React's index.html
+// If the user hits /qmma (or any subroute), send back React's index.html
 app.get('/qmma/*', (req, res) => {
     res.sendFile(join(__dirname, 'public/react-mini/index.html'));
 });
 
-
+// ───── Dynamic Public Routes Loader ─────
+void loadRoutes(app, join(__dirname, 'routes'));
+// const apiRouter = express.Router();
+// await loadRoutes(apiRouter, join(__dirname, 'routes'));
+// app.use('/api', authGuard, apiRouter);
 
 // ───── Context ─────
 app.use((req, res, next) => {
