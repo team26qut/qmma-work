@@ -4,8 +4,9 @@ import 'dotenv/config';
 import http from 'http';
 import https from 'https';
 import fs from 'fs';
-import { app } from '../app.js';
+
 import debugLib from 'debug';
+import { app, registerRoutes } from '../app.js';
 
 const debug = debugLib('tp-api:server');
 
@@ -29,7 +30,14 @@ if (process.env.USE_HTTPS === 'true') {
   server = http.createServer(app);
 }
 
+// async function start() {
+//     server.listen(port);
+//     server.on('error', onError);
+//     server.on('listening', onListening);
+// }
+
 async function start() {
+    await registerRoutes();
     server.listen(port);
     server.on('error', onError);
     server.on('listening', onListening);

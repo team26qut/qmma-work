@@ -8,7 +8,7 @@ const __dirname = dirname(__filename);
 
 export default defineConfig({
     plugins: [react()],
-    base: '/qmma/',
+    base: '/',
     root: __dirname, // because index.html is in this folder
     build: {
         outDir: resolve(__dirname, '../public/react-mini'),
