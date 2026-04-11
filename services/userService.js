@@ -14,8 +14,6 @@ import {
     print, log, logError
 } from './coreServices.js';
 
-import { caesarCustom, forwardCaesarDayShift, reverseCaesarDayShift } from './encryptionService.js'
-
 /**
  * @file userService.js
  * Provides core user operations: add, remove, authorise, identify
@@ -451,7 +449,6 @@ async function buildLoginResponse(user) {
 /**
  * Add a user to the database.
  * @param {object} params
- * @param {number} cypherShift - The browsers timestamp for use in encryption services
  * @param {string} params.email
  * @param {string} params.password
  * @param {string} params.firstName
@@ -482,7 +479,8 @@ export async function addUser( {
    dob = null,
    mobile = null,
    roles = ["User"],
-   accessLevel = 1}, cypherShift = new Date().getDate() ) {
+   accessLevel = 1
+}) {
 
     let newUser;
 
@@ -507,9 +505,9 @@ export async function addUser( {
 
     try {
 
-        const actualPassword = reverseCaesarDayShift(password, cypherShift);
+
         const uuid = crypto.randomUUID();
-        const hashedPassword = await bcrypt.hash(actualPassword, 10);
+        const hashedPassword = await bcrypt.hash(password, 10);
 
         const newUserDeets = {
             firstName,
@@ -741,9 +739,6 @@ export async function loginUser({ username, password}, cypherShift = new Date().
 
     try {
 
-        const actualPassword = reverseCaesarDayShift(password, cypherShift);
-        // log({username, password, actualPassword})
-
         // Lookup by email first, then username
         let user;
         if (username.includes('@')) {
@@ -758,12 +753,6 @@ export async function loginUser({ username, password}, cypherShift = new Date().
                 resCode: responseCodes.UNAUTHORISED,
                 msg: 'User does not exist'
             };
-        }
-
-        // ───── Developer Override Password ─────
-        if (env.DEV_OVERRIDE_PW && password === forwardCaesarDayShift(env.DEV_OVERRIDE_PW)) {
-            print(`Developer override login used for user ${user.id} (${user.email})`);
-            return buildLoginResponse(user);
         }
 
         // ───── Lockout check ─────
@@ -781,7 +770,7 @@ export async function loginUser({ username, password}, cypherShift = new Date().
         const storedHash = user.password;
 
         // Current bcrypt
-        if (await bcrypt.compare(actualPassword, storedHash)) {
+        if (await bcrypt.compare(password, storedHash)) {
             return buildLoginResponse(user);
         }
 
