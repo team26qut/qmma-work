@@ -24,10 +24,9 @@ const WHITELIST_PREFIX = [
 
 export async function authGuard(req, res, next) {
 
-    console.log('🔍 AUTH HIT:', req.method, req.path);
+    const testing = false
 
-    const testing = true
-
+    if (testing) console.log('🔍 AUTH HIT:', req.method, req.path);
     if (testing) console.log('Request Body at Auth: ', req.body)
 
     const origin = req.get("origin");

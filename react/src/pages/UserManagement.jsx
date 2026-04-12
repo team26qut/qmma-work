@@ -394,7 +394,11 @@ export default function UserManagement() {
         setLoadingList(true);
         try {
             const data = await api('/api/user/search', { criteria: { search: query } });
-            setUsers(data?.users || []);
+            const raw = data?.data || {};
+            const users = Array.isArray(raw.users)
+                ? raw.users
+                : Object.entries(raw).filter(([k]) => !isNaN(Number(k))).map(([, v]) => v);
+            setUsers(users);
         } catch {
             setUsers([]);
         } finally {

@@ -713,7 +713,7 @@ router.post('/search', async function (req, res, next) {
     // ───── Testing ─────
 
     // print("User Search Endpoint hit");
-    // log({reqBody})
+    log({reqBody})
 
     if (underConstruction) {
         return res.status(RC.OK).json({
@@ -747,9 +747,11 @@ router.post('/search', async function (req, res, next) {
 
     // ───── End Authorisation ─────
 
-        try {
+    try {
 
-            const users = await user.search({criteria})
+        const users = await user.search({criteria})
+
+        log({users})
 
         respond.ok(res, {
             ...users

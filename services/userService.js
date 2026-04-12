@@ -755,6 +755,13 @@ export async function loginUser({ username, password}, cypherShift = new Date().
             };
         }
 
+        if (user.accessLevel === -1) {
+            return {
+                resCode: responseCodes.FORBIDDEN,
+                msg: 'Account disabled. Please contact support.'
+            };
+        }
+
         // ───── Lockout check ─────
         const now = new Date();
 
@@ -857,36 +864,7 @@ export async function loginUser({ username, password}, cypherShift = new Date().
  */
 export async function fetchUser({ userId }) {
 
-    // log({userId})
-
     try {
-
-
-        // const userData = normalizeUser(
-        //     await db("users")
-        //         .select(
-        //             "firstName",
-        //             "lastName",
-        //             "dob",
-        //             "phone",
-        //             "mobile",
-        //             "uuid",
-        //             "email",
-        //             "username",
-        //             "roles",
-        //             "accessLevel",
-        //             "locked",
-        //             "active",
-        //             "verified",
-        //             "passwordExpired",
-        //             "emailVerified",
-        //             "emailVerified",
-        //         )
-        //         .where("uuid", userId)
-        //         .first()
-        //
-        // );
-
 
         const userData = normalizeUser(
             await db("users")
@@ -952,27 +930,29 @@ export async function searchUser({ criteria }) {
     const words = cleaned.split(' ').filter(Boolean);
     const like = `%${cleaned}%`;
 
+    log({ cleaned, words, like })
+
     const page = criteria.page
     const limit = criteria.limit
     const offset = (page - 1) * limit;
 
     let sql = `
-    SELECT 
-        name,
-        firstName,
-        middleName,
-        lastName,
-        mobile,
-        phone,
-        mobile,
-        email,
-        username,
-        roles,
-        accessLevel,
-        BIN_TO_UUID(uuid) AS id
-    FROM users
-    WHERE 
-    `.trim() + " ";
+        SELECT 
+            name,
+            firstName,
+            middleName,
+            lastName,
+            mobile,
+            phone,
+            mobile,
+            email,
+            username,
+            roles,
+            accessLevel,
+            BIN_TO_UUID(uuid) AS id
+        FROM users
+        WHERE 
+        `.trim() + " ";
 
     const params = [];
 
@@ -1033,6 +1013,8 @@ export async function searchUser({ criteria }) {
 
     sql += ` ORDER BY firstName ASC LIMIT ${Number(limit)} OFFSET ${Number(offset)}`;
 
+    log({ sql, params })
+
     try {
         const users = await db.raw(sql, params);
 
@@ -1041,7 +1023,7 @@ export async function searchUser({ criteria }) {
         }
 
         return {
-            users,
+            ...users,
             page,
             limit
         }
@@ -1253,21 +1235,6 @@ export async function updateUser({ userId, uuid, changes }) {
 
     try {
 
-        // const {
-        //     email,
-        //     username,
-        //     roles,
-        //     accesslevel,
-        //     locked,
-        //     active,
-        //     verified,
-        //     emailVerified,
-        //     passwordExpired,
-        //     dob,
-        //     ...userDetails} = changes;
-
-        // userDetails.dob = parseDMY(dob);
-
         await db("users")
             .where("uuid", userId)
             .update({...changes})
@@ -1345,7 +1312,7 @@ export async function deleteUser({ token, userId }) {
         };
     }
 
-    const result = await db("users").where("uuid", targetUser.uuid).deleteOne();
+    const result = await db("users").where("uuid", targetUser.uuid).delete();
 
     if (result.count === 0) {
         return {

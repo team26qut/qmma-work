@@ -5,7 +5,6 @@
 import * as databaseService from '../services/databaseService.js';
 import * as encryptionService from '../services/encryptionService.js';
 import * as errorService from '../services/errorService.js';
-import * as odinService from '../services/odinService.js';
 import * as responseService from '../services/responseService.js';
 import * as s3Service from '../services/s3Service.js';
 import * as templateService from '../services/templateService.js';
@@ -34,8 +33,6 @@ export interface Services {
   generateEnterpriseKey: typeof encryptionService.generateEnterpriseKey;
   reverseCaesarDayShift: typeof encryptionService.reverseCaesarDayShift;
   logError: typeof errorService.logError;
-  decodeOdin: typeof odinService.decodeOdin;
-  generateOdin: typeof odinService.generateOdin;
   handleBadRequest: typeof responseService.handleBadRequest;
   handleCreated: typeof responseService.handleCreated;
   handleError: typeof responseService.handleError;
