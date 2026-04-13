@@ -1,10 +1,525 @@
-export default function Artifacts() {
+import { useState, useEffect, useRef, useCallback } from 'react';
+
+// ── Config ────────────────────────────────────────────────────────────────────
+const PAGE_SIZE = 200;
+
+const COLUMNS = [
+    { key: 'official_reg_no',            label: 'Official Reg No',  w: 138 },
+    { key: 'other_number',               label: 'Other No',         w: 115 },
+    { key: 'registration_collection_no', label: 'Collection No',    w: 138 },
+    { key: 'collection_type',            label: 'Type',             w: 100 },
+    { key: 'title',                      label: 'Title',            w: 260 },
+    { key: 'artist_manufacturer',        label: 'Artist / Maker',   w: 170 },
+    { key: 'materials',                  label: 'Materials',        w: 155 },
+    { key: 'location',                   label: 'Location',         w: 138 },
+    { key: 'urgent',                     label: 'Urgent',           w: 100 },
+];
+const COL_TOTAL = COLUMNS.length + 1; // +1 for row-number column
+
+const ALL_FIELDS = [
+    { key: 'official_reg_no',            label: 'Official Reg No',                       type: 'text',     required: true },
+    { key: 'other_number',               label: 'Other Number',                           type: 'text' },
+    { key: 'registration_collection_no', label: 'Registration / Collection No',           type: 'text' },
+    { key: 'collection_type',            label: 'Collection Type',                        type: 'text' },
+    { key: 'title',                      label: 'Title / Description',                   type: 'textarea' },
+    { key: 'artist_manufacturer',        label: 'Artist / Manufacturer',                 type: 'textarea' },
+    { key: 'materials',                  label: 'Materials',                              type: 'textarea' },
+    { key: 'dimensions',                 label: 'Dimensions (L × B × W × H × Ø  mm)',   type: 'textarea', hint: 'Length, Breadth, Width, Height, Diameter in MM' },
+    { key: 'files_documents',            label: 'Files / Documents',                     type: 'textarea' },
+    { key: 'images',                     label: 'Images',                                type: 'textarea', hint: 'Archive HR, Working JPG, Thumbnail 72dpi, Watermarked' },
+    { key: 'location',                   label: 'Location',                              type: 'text' },
+    { key: 'donor_names',                label: 'Donor Names',                           type: 'textarea' },
+    { key: 'registrar_date_notes',       label: 'Registrar / Date / Notes',              type: 'textarea' },
+    { key: 'urgent',                     label: 'Urgent',                                type: 'text' },
+];
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+function api(path, body) {
+    return fetch(path, {
+        method:      'POST',
+        credentials: 'include',
+        headers:     { 'Content-Type': 'application/json' },
+        body:        JSON.stringify(body),
+    }).then(r => r.json());
+}
+
+function s3Key(official_reg_no, registration_collection_no) {
+    const parts = [official_reg_no, registration_collection_no].filter(Boolean);
+    return parts.length ? parts.join(' - ') : null;
+}
+
+function clip(str, n = 42) {
+    if (!str) return null;
+    return str.length > n ? str.slice(0, n) + '…' : str;
+}
+
+function emptyForm() {
+    return Object.fromEntries(ALL_FIELDS.map(f => [f.key, '']));
+}
+
+// ── Modal wrapper ─────────────────────────────────────────────────────────────
+function Modal({ open, onClose, title, children }) {
+    if (!open) return null;
     return (
-        <div className="page">
-            <h1>Artifacts</h1>
-            <div className="card">
-                <p>Artifact browser coming soon.</p>
+        <div className="modal-backdrop">
+            <div className="modal-content modal-wide">
+                <div className="modal-header">
+                    <h2>{title}</h2>
+                    <button className="modal-close" onClick={onClose}>✕</button>
+                </div>
+                {children}
             </div>
+        </div>
+    );
+}
+
+// ── Shared artifact form ──────────────────────────────────────────────────────
+function ArtifactForm({ initial = {}, onSubmit, onCancel, submitLabel = 'Save', loading, onRegChange }) {
+    const [form, setForm] = useState(() => ({ ...emptyForm(), ...initial }));
+    const [error, setError] = useState(null);
+
+    const set = key => e => {
+        const val = e.target.value;
+        setForm(p => {
+            const next = { ...p, [key]: val };
+            if (key === 'official_reg_no' || key === 'registration_collection_no') {
+                onRegChange?.(
+                    key === 'official_reg_no'            ? val : next.official_reg_no,
+                    key === 'registration_collection_no' ? val : next.registration_collection_no
+                );
+            }
+            return next;
+        });
+        setError(null);
+    };
+
+    const handleSubmit = () => {
+        if (!form.official_reg_no?.trim()) { setError('Official Reg No is required'); return; }
+        onSubmit(form);
+    };
+
+    return (
+        <div>
+            <div className="af-form-grid">
+                {ALL_FIELDS.map(f => (
+                    <div key={f.key} className={`form-group${f.type === 'textarea' ? ' af-span2' : ''}`}>
+                        <label>
+                            {f.label}
+                            {f.required && <span className="af-required"> *</span>}
+                        </label>
+                        {f.type === 'textarea' ? (
+                            <textarea
+                                className="af-textarea"
+                                value={form[f.key] || ''}
+                                onChange={set(f.key)}
+                                placeholder={f.hint || ''}
+                                rows={2}
+                            />
+                        ) : (
+                            <input
+                                value={form[f.key] || ''}
+                                onChange={set(f.key)}
+                                placeholder={f.hint || ''}
+                            />
+                        )}
+                    </div>
+                ))}
+            </div>
+            {error && <p className="error-text">{error}</p>}
+            <div className="af-form-actions">
+                <button className="btn-primary btn-compact" onClick={handleSubmit} disabled={loading}>
+                    {loading ? 'Saving…' : submitLabel}
+                </button>
+                {onCancel && (
+                    <button className="btn-secondary btn-compact" onClick={onCancel} disabled={loading}>
+                        Cancel
+                    </button>
+                )}
+            </div>
+        </div>
+    );
+}
+
+// ── File upload zone ──────────────────────────────────────────────────────────
+function ArtifactFileUpload({ official_reg_no, registration_collection_no }) {
+    const [dragOver,  setDragOver]  = useState(false);
+    const [file,      setFile]      = useState(null);
+    const [uploading, setUploading] = useState(false);
+    const [result,    setResult]    = useState(null);
+    const inputRef = useRef(null);
+
+    const key = s3Key(official_reg_no, registration_collection_no);
+
+    const pickFile = f => { setFile(f); setResult(null); };
+
+    const onDrop = e => {
+        e.preventDefault(); setDragOver(false);
+        const f = e.dataTransfer.files?.[0];
+        if (f) pickFile(f);
+    };
+
+    const handleUpload = async () => {
+        if (!file) return;
+        setUploading(true); setResult(null);
+        try {
+            const fd = new FormData();
+            fd.append('file', file);
+            fd.append('official_reg_no', official_reg_no || '');
+            fd.append('registration_collection_no', registration_collection_no || '');
+            const res  = await fetch('/api/artifacts/upload', { method: 'POST', credentials: 'include', body: fd });
+            const data = await res.json();
+            if (!res.ok || data.error) {
+                setResult({ ok: false, msg: data.msg || 'Upload failed' });
+            } else {
+                setResult({ ok: true, msg: `Uploaded → Artifacts/${key || 'uncategorised'}/${file.name}` });
+                setFile(null);
+                if (inputRef.current) inputRef.current.value = '';
+            }
+        } catch {
+            setResult({ ok: false, msg: 'Network error' });
+        } finally {
+            setUploading(false);
+        }
+    };
+
+    return (
+        <div className="af-upload-section">
+            <div className="af-upload-label">
+                Attach files
+                {key && <span className="af-upload-path">→ Artifacts / {key} /</span>}
+                {!key && <span className="af-upload-path af-upload-path-warn">fill in Reg No to set path</span>}
+            </div>
+            <div
+                className={`af-dropzone${dragOver ? ' af-dropzone-over' : ''}`}
+                onDrop={onDrop}
+                onDragOver={e => { e.preventDefault(); setDragOver(true); }}
+                onDragLeave={() => setDragOver(false)}
+                onClick={() => inputRef.current?.click()}
+                role="button" tabIndex={0}
+                onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && inputRef.current?.click()}
+            >
+                <input
+                    ref={inputRef}
+                    type="file"
+                    style={{ display: 'none' }}
+                    onChange={e => { const f = e.target.files?.[0]; if (f) pickFile(f); }}
+                />
+                {file ? (
+                    <span className="af-dropzone-file">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        {file.name}
+                        <span className="af-dropzone-size">({(file.size / 1024).toFixed(1)} KB)</span>
+                    </span>
+                ) : (
+                    <span className="af-dropzone-hint">
+                        {dragOver ? 'Drop to attach' : 'Drag & drop or click to browse — any file type'}
+                    </span>
+                )}
+            </div>
+            {file && (
+                <button className="btn-small af-upload-btn" onClick={handleUpload} disabled={uploading}>
+                    {uploading ? 'Uploading…' : 'Upload'}
+                </button>
+            )}
+            {result && (
+                <p className={result.ok ? 'success-text' : 'error-text'} style={{ marginTop: '0.4rem', fontSize: '0.82rem' }}>
+                    {result.msg}
+                </p>
+            )}
+        </div>
+    );
+}
+
+// ── New Entry modal content ───────────────────────────────────────────────────
+function NewArtifactModal({ onCreated, onClose }) {
+    const [loading,      setLoading]      = useState(false);
+    const [created,      setCreated]      = useState(null);
+    const [error,        setError]        = useState(null);
+    const [liveRegNo,    setLiveRegNo]    = useState('');
+    const [liveColNo,    setLiveColNo]    = useState('');
+
+    const handleSubmit = async form => {
+        setLoading(true); setError(null);
+        try {
+            const data = await api('/api/artifacts/create', form);
+            if (data.error) {
+                setError(data.msg || 'Create failed');
+            } else {
+                setCreated({
+                    official_reg_no:            form.official_reg_no,
+                    registration_collection_no: form.registration_collection_no,
+                });
+                onCreated?.();
+            }
+        } catch {
+            setError('Network error');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleAddAnother = () => {
+        setCreated(null);
+        setLiveRegNo('');
+        setLiveColNo('');
+    };
+
+    if (created) {
+        return (
+            <div>
+                <p className="success-text" style={{ marginBottom: '1.25rem' }}>
+                    ✓ Artifact <strong>{created.official_reg_no}</strong> created successfully.
+                </p>
+                <ArtifactFileUpload
+                    official_reg_no={created.official_reg_no}
+                    registration_collection_no={created.registration_collection_no}
+                />
+                <div className="af-form-actions" style={{ marginTop: '1.25rem' }}>
+                    <button className="btn-primary btn-compact" onClick={handleAddAnother}>
+                        + Add Another
+                    </button>
+                    <button className="btn-secondary btn-compact" onClick={onClose}>
+                        Done
+                    </button>
+                </div>
+            </div>
+        );
+    }
+
+    return (
+        <div>
+            <ArtifactForm
+                onSubmit={handleSubmit}
+                onCancel={onClose}
+                submitLabel="Create Artifact"
+                loading={loading}
+                onRegChange={(reg, col) => { setLiveRegNo(reg); setLiveColNo(col); }}
+            />
+            {error && <p className="error-text" style={{ marginTop: '0.5rem' }}>{error}</p>}
+            <div className="af-detail-divider" />
+            <ArtifactFileUpload
+                official_reg_no={liveRegNo}
+                registration_collection_no={liveColNo}
+            />
+        </div>
+    );
+}
+
+// ── Expanded row detail ───────────────────────────────────────────────────────
+function ArtifactDetailPanel({ artifact, onRefresh, onClose }) {
+    const [loading,  setLoading]  = useState(false);
+    const [feedback, setFeedback] = useState(null);
+
+    const handleSave = async form => {
+        setLoading(true); setFeedback(null);
+        try {
+            const data = await api('/api/artifacts/update', { uuid: artifact.uuid, ...form });
+            if (data.error) {
+                setFeedback({ ok: false, msg: data.msg || 'Save failed' });
+            } else {
+                setFeedback({ ok: true, msg: 'Saved' });
+                onRefresh?.();
+            }
+        } catch {
+            setFeedback({ ok: false, msg: 'Network error' });
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <div className="af-detail-panel">
+            <ArtifactForm
+                initial={artifact}
+                onSubmit={handleSave}
+                onCancel={onClose}
+                submitLabel="Save Changes"
+                loading={loading}
+            />
+            {feedback && (
+                <p className={feedback.ok ? 'success-text' : 'error-text'} style={{ marginTop: '0.5rem' }}>
+                    {feedback.msg}
+                </p>
+            )}
+            <div className="af-detail-divider" />
+            <ArtifactFileUpload
+                official_reg_no={artifact.official_reg_no}
+                registration_collection_no={artifact.registration_collection_no}
+            />
+        </div>
+    );
+}
+
+// ── Main page ─────────────────────────────────────────────────────────────────
+export default function Artifacts() {
+    const [rows,       setRows]       = useState([]);
+    const [loading,    setLoading]    = useState(true);
+    const [search,     setSearch]     = useState('');
+    const [page,       setPage]       = useState(1);
+    const [totalCount, setTotalCount] = useState(0);
+    const [expandedId, setExpandedId] = useState(null);
+    const [showNew,    setShowNew]    = useState(false);
+
+    const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
+
+    const fetchArtifacts = useCallback(async (q, p) => {
+        setLoading(true);
+        try {
+            const data = await api('/api/artifacts/search', { search: q, page: p, limit: PAGE_SIZE });
+            setRows(data?.data?.rows   ?? []);
+            setTotalCount(data?.data?.count ?? 0);
+        } catch {
+            setRows([]);
+        } finally {
+            setLoading(false);
+        }
+    }, []);
+
+    useEffect(() => { fetchArtifacts('', 1); }, [fetchArtifacts]);
+
+    const handleSearch = () => { setPage(1); setExpandedId(null); fetchArtifacts(search, 1); };
+    const handleKeyDown = e => { if (e.key === 'Enter') handleSearch(); };
+
+    const clearSearch = () => { setSearch(''); setPage(1); setExpandedId(null); fetchArtifacts('', 1); };
+
+    const goPage = newPage => {
+        if (newPage < 1 || newPage > totalPages) return;
+        setPage(newPage);
+        setExpandedId(null);
+        fetchArtifacts(search, newPage);
+    };
+
+    const toggleExpand = id => setExpandedId(prev => prev === id ? null : id);
+
+    const rowOffset = (page - 1) * PAGE_SIZE;
+
+    return (
+        <div className="af-page">
+            {/* Header */}
+            <div className="page-header af-page-header">
+                <h1>
+                    Artifacts
+                    {totalCount > 0 && (
+                        <span className="af-total-badge">{totalCount.toLocaleString()}</span>
+                    )}
+                </h1>
+                <button className="btn-primary btn-compact" onClick={() => setShowNew(true)}>
+                    + New Entry
+                </button>
+            </div>
+
+            {/* Search */}
+            <div className="search-bar af-search-bar">
+                <input
+                    type="text"
+                    value={search}
+                    onChange={e => setSearch(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    placeholder="Search by reg no, title, location, artist…"
+                />
+                <button className="btn-small" onClick={handleSearch}>Search</button>
+                {search && (
+                    <button className="btn-secondary btn-compact" onClick={clearSearch}>Clear</button>
+                )}
+            </div>
+
+            {/* Table */}
+            <div className="af-table-wrap">
+                <table className="af-table">
+                    <thead>
+                        <tr>
+                            <th className="af-th af-th-num">#</th>
+                            {COLUMNS.map(c => (
+                                <th key={c.key} className="af-th" style={{ width: c.w, minWidth: c.w }}>
+                                    {c.label}
+                                </th>
+                            ))}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {loading && (
+                            <tr><td colSpan={COL_TOTAL} className="af-empty">Loading…</td></tr>
+                        )}
+                        {!loading && rows.length === 0 && (
+                            <tr><td colSpan={COL_TOTAL} className="af-empty">No records found</td></tr>
+                        )}
+                        {!loading && rows.map((row, i) => {
+                            const id       = row.uuid || row.id;
+                            const expanded = expandedId === id;
+                            return (
+                                <>
+                                    <tr
+                                        key={id}
+                                        className={`af-row${expanded ? ' af-row-expanded' : ''}`}
+                                        onClick={() => toggleExpand(id)}
+                                    >
+                                        <td className="af-td af-td-num">{rowOffset + i + 1}</td>
+                                        {COLUMNS.map(c => (
+                                            <td
+                                                key={c.key}
+                                                className="af-td"
+                                                style={{ maxWidth: c.w }}
+                                                title={row[c.key] || ''}
+                                            >
+                                                <span className="af-cell">
+                                                    {row[c.key] ? clip(row[c.key], c.key === 'title' ? 55 : 30) : ''}
+                                                </span>
+                                            </td>
+                                        ))}
+                                    </tr>
+                                    {expanded && (
+                                        <tr key={`${id}-detail`} className="af-detail-row">
+                                            <td colSpan={COL_TOTAL} className="af-detail-td">
+                                                <ArtifactDetailPanel
+                                                    artifact={row}
+                                                    onRefresh={() => fetchArtifacts(search, page)}
+                                                    onClose={() => setExpandedId(null)}
+                                                />
+                                            </td>
+                                        </tr>
+                                    )}
+                                </>
+                            );
+                        })}
+                    </tbody>
+                </table>
+            </div>
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+                <div className="af-pagination">
+                    <button
+                        className="btn-secondary btn-compact af-page-btn"
+                        onClick={() => goPage(page - 1)}
+                        disabled={page <= 1}
+                    >
+                        ← Prev
+                    </button>
+                    <span className="af-page-info">
+                        Page <strong>{page}</strong> of <strong>{totalPages}</strong>
+                        <span className="af-page-count"> · {totalCount.toLocaleString()} records</span>
+                    </span>
+                    <button
+                        className="btn-secondary btn-compact af-page-btn"
+                        onClick={() => goPage(page + 1)}
+                        disabled={page >= totalPages}
+                    >
+                        Next →
+                    </button>
+                </div>
+            )}
+
+            {/* New Entry modal */}
+            <Modal
+                open={showNew}
+                onClose={() => setShowNew(false)}
+                title="New Artifact Entry"
+            >
+                <NewArtifactModal
+                    onCreated={() => fetchArtifacts(search, page)}
+                    onClose={() => setShowNew(false)}
+                />
+            </Modal>
         </div>
     );
 }

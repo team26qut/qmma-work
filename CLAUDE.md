@@ -29,3 +29,12 @@ You have full read and write access to everything inside `react/` and `public/re
 - **Frontend:** React 19, Vite, react-router-dom
 - **Auth:** JWT via httpOnly cookie, bcrypt passwords
 - **File uploads:** express-fileupload
+
+## Ignore
+- /vendor/, /node_modules/, /storage/, /bootstrap/cache/
+
+## Current Focus
+- Implementing user authentication (register, login, logout) in the React frontend
+- Building out the user profile page with editable fields
+- Building Artifacts management page
+- Creating CSV file upload page that generates entries in the database

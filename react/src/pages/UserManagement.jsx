@@ -10,7 +10,7 @@ const EMPTY_FORM = {
     dob: '',
 };
 
-const ROLES = ['Guest', 'User', 'Admin'];
+const ROLES = ['Guest', 'User', 'Admin', 'Developer'];
 
 // ───── API helpers ─────
 
@@ -130,10 +130,10 @@ function AddUserForm({ onSuccess }) {
                 <label>Email</label>
                 <input type="email" value={form.email} onChange={update('email')} placeholder="you@example.com" />
             </div>
-            <div className="form-group">
-                <label>Date of Birth</label>
-                <input type="date" value={form.dob} onChange={update('dob')} />
-            </div>
+            {/*<div className="form-group">*/}
+            {/*    <label>Date of Birth</label>*/}
+            {/*    <input type="date" value={form.dob} onChange={update('dob')} />*/}
+            {/*</div>*/}
             <div className="form-row">
                 <div className="form-group">
                     <label>Password</label>
@@ -420,7 +420,10 @@ export default function UserManagement() {
             try { r = JSON.parse(r); } catch { r = [r]; }
         }
         const role = Array.isArray(r) ? r[0] : 'User';
-        const cls = role === 'Admin' ? 'badge-admin' : role === 'Guest' ? 'badge-guest' : 'badge-user';
+        const cls = role === 'Admin' ? 'badge-admin'
+            : role === 'Developer' ? 'badge-developer'
+            : role === 'Guest'     ? 'badge-guest'
+            : 'badge-user';
         return <span className={`badge ${cls}`}>{role}</span>;
     };
 

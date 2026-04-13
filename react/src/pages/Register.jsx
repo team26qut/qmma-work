@@ -125,16 +125,16 @@ export default function Register() {
                         autoComplete="email"
                     />
                 </div>
-                <div className="form-group">
-                    <label htmlFor="dob">Date of Birth</label>
-                    <input
-                        id="dob"
-                        type="date"
-                        value={form.dob}
-                        onChange={update('dob')}
-                        autoComplete="bday"
-                    />
-                </div>
+                {/*<div className="form-group">*/}
+                {/*    <label htmlFor="dob">Date of Birth</label>*/}
+                {/*    <input*/}
+                {/*        id="dob"*/}
+                {/*        type="date"*/}
+                {/*        value={form.dob}*/}
+                {/*        onChange={update('dob')}*/}
+                {/*        autoComplete="bday"*/}
+                {/*    />*/}
+                {/*</div>*/}
                 <div className="form-row">
                     <div className="form-group">
                         <label htmlFor="regPassword">Password</label>

@@ -13,7 +13,8 @@
     { "name": "User",    "description": "Authentication and user management" },
     { "name": "Data",    "description": "Data population and source management" },
     { "name": "Files",   "description": "S3 file management" },
-    { "name": "Errors",  "description": "Client-side error logging" }
+    { "name": "Errors",  "description": "Client-side error logging" },
+    { "name": "Database ORM", "description": "**Raman ORM** — internal query builder (databaseService). These entries are reference documentation only; they are not callable HTTP endpoints." }
   ],
   "paths": {
 
@@ -649,6 +650,94 @@
         "responses": {
           "200": { "description": "File stream returned as attachment" },
           "400": { "description": "Missing path parameter", "schema": { "$ref": "#/definitions/MsgResponse" } }
+        }
+      }
+    },
+
+    "/orm/db": {
+      "get": {
+        "tags": ["Database ORM"],
+        "summary": "db(tableName) — tenant-scoped query entry point",
+        "description": "**`db(tableName)`** resolves the active tenant database from `AsyncLocalStorage` (request context) and returns a fluent `QueryBuilder` for the given table.\n\nThis is the primary way to query the database inside a route handler.\n\n---\n\n**Basic SELECT**\n```js\nconst users = await db('users').select('*');\nconst user  = await db('users').where('id', 5).first();\n```\n\n**Filtered SELECT**\n```js\nconst admins = await db('users')\n    .select('id', 'email', 'firstName')\n    .where('accessLevel', '>=', 5)\n    .orderBy('lastName')\n    .limit(20);\n```\n\n**INSERT** (uuid auto-injected if omitted)\n```js\nconst result = await db('items').insert({\n    name:      'My Item',\n    createdBy: userId\n});\n// result.id → insertId\n```\n\n**UPDATE**\n```js\nconst result = await db('items')\n    .where('id', itemId)\n    .update({ name: 'Updated' });\n// result.affectedRows\n```\n\n**DELETE**\n```js\nawait db('sessions').where('userId', userId).delete();\n```\n\n**RAW SQL**\n```js\nconst rows = await db().raw(\n    'SELECT * FROM users WHERE email = ?',\n    [email]\n);\n// or static: db.raw('SELECT 1')\n```\n\n> **Note:** `db()` throws if called outside a request context (no `dbName` set). Use `dbMaster()` for system-level queries.",
+        "responses": {
+          "200": { "description": "Reference documentation — not a real endpoint" }
+        }
+      }
+    },
+
+    "/orm/dbMaster": {
+      "get": {
+        "tags": ["Database ORM"],
+        "summary": "dbMaster(tableName) — master database entry point",
+        "description": "**`dbMaster(tableName)`** returns a `QueryBuilder` bound to the global `master` database, bypassing tenant context.\n\nUse this when querying system-wide tables that live outside any tenant database:\n- `tenants`\n- `licences`\n- Global settings\n- Audit tables\n\n---\n\n```js\nconst tenant = await dbMaster('tenants')\n    .where('subdomain', subdomain)\n    .first();\n\nconst licences = await dbMaster('licences')\n    .where('active', 1)\n    .orderBy('expiresAt', 'desc');\n```\n\n> Always prefer `db()` for tenant-scoped queries. Only use `dbMaster()` when you explicitly need cross-tenant data.",
+        "responses": {
+          "200": { "description": "Reference documentation — not a real endpoint" }
+        }
+      }
+    },
+
+    "/orm/querybuilder-where": {
+      "get": {
+        "tags": ["Database ORM"],
+        "summary": "QueryBuilder — WHERE clauses",
+        "description": "All `where*` methods return `this` for chaining. Multiple `.where()` calls are joined with `AND` by default.\n\n---\n\n**Equality shorthand**\n```js\n.where('status', 'active')\n.where('id', userId)\n```\n\n**Operator form**\n```js\n.where('accessLevel', '>=', 5)\n.where('createdAt', '<', '2025-01-01')\n```\n\n**Object form** (multiple conditions, all AND-joined)\n```js\n.where({ status: 'active', type: 'admin' })\n```\n\n**OR WHERE**\n```js\n.orWhere('email', email)\n.orWhere('username', username)\n// WHERE email = ? OR username = ?\n```\n\n**IN**\n```js\n.whereIn('roleId', [1, 2, 3])\n.where('status', ['active', 'pending'])   // array → IN automatically\n```\n\n**NULL checks**\n```js\n.whereNull('deletedAt')\n.whereNotNull('verifiedAt')\n.where('deletedAt', null)   // also resolves to IS NULL\n```\n\n**LIKE**\n```js\n.whereLike('email', '%@example.com')\n```\n\n**RAW fragment**\n```js\n.whereRaw('YEAR(createdAt) = ?', [2025])\n.orWhereRaw('role IN (SELECT id FROM roles WHERE name = ?)', ['Admin'])\n```\n\n**Nested AND group**\n```js\n.andWhere(qb => {\n    qb.where('type', 'a').orWhere('type', 'b');\n})\n// AND (type = 'a' OR type = 'b')\n```\n\n> UUID columns (`uuid`, `*Id`, `*By`) are automatically converted from string to `BINARY(16)` when bound.",
+        "responses": {
+          "200": { "description": "Reference documentation — not a real endpoint" }
+        }
+      }
+    },
+
+    "/orm/querybuilder-select": {
+      "get": {
+        "tags": ["Database ORM"],
+        "summary": "QueryBuilder — SELECT, JOIN, ORDER, LIMIT",
+        "description": "**SELECT columns**\n```js\n.select('id', 'email', 'firstName')    // explicit columns\n.select('*')                            // all (default)\n.distinct('email')                      // SELECT DISTINCT\n```\n\n**Table alias**\n```js\ndb('users').as('u').select('u.id', 'u.email')\n```\n\n**JOINS**\n```js\n// INNER JOIN\n.join('roles r', 'u.roleId', 'r.id')\n\n// LEFT JOIN\n.leftJoin('profiles', 'users.id', 'profiles.userId')\n\n// RIGHT JOIN\n.rightJoin('orders', 'users.id', 'orders.userId')\n\n// Raw join fragment\n.joinRaw('INNER JOIN tags t ON t.itemId = i.id AND t.active = 1')\n```\n\n**ORDER BY**\n```js\n.orderBy('lastName')           // ASC (default)\n.orderBy('createdAt', 'desc')  // DESC\n```\n\n**GROUP BY**\n```js\n.groupBy('department', 'status')\n```\n\n**LIMIT / OFFSET**\n```js\n.limit(20)\n.offset(40)     // or .skip(40)\n```\n\n**Convenience: `.first()`**\n```js\nconst user = await db('users').where('email', email).first();\n// Returns single row object or null\n```\n\n**Convenience: `.count()`**\n```js\nconst total = await db('users').where('active', 1).count();\n// Returns integer\n```",
+        "responses": {
+          "200": { "description": "Reference documentation — not a real endpoint" }
+        }
+      }
+    },
+
+    "/orm/querybuilder-write": {
+      "get": {
+        "tags": ["Database ORM"],
+        "summary": "QueryBuilder — INSERT, UPDATE, DELETE, RETURNING",
+        "description": "**INSERT**\n```js\nconst result = await db('artifacts').insert({\n    title:      'Photo 001',\n    uploadedBy: userId,\n    mimeType:   'image/jpeg'\n});\n// uuid is auto-generated if not supplied\n// result → { affectedRows: 1, id: <insertId> }\n```\n\n**UPDATE**\n```js\nconst result = await db('artifacts')\n    .where('uuid', artifactId)\n    .update({ title: 'New Title', updatedAt: new Date() });\n// result → { affectedRows: 1, id: 0 }\n```\n\n**DELETE**\n```js\nawait db('sessions').where('userId', userId).delete();\n```\n\n**RETURNING** *(MySQL 8+)*\n```js\nconst rows = await db('artifacts')\n    .where('id', id)\n    .update({ status: 'archived' })\n    .returning('id', 'status');\n```\n\n**Raw SQL execution via executor**\n```js\nconst executor = new SqlExecutor(pool);\nawait executor.run(\n    'UPDATE users SET loginCount = loginCount + 1 WHERE id = ?',\n    [userId]\n);\n```\n\n> Date/datetime values are auto-normalised to MySQL format `YYYY-MM-DD HH:MM:SS` on insert and update.",
+        "responses": {
+          "200": { "description": "Reference documentation — not a real endpoint" }
+        }
+      }
+    },
+
+    "/orm/transaction": {
+      "get": {
+        "tags": ["Database ORM"],
+        "summary": "transaction(handler) — atomic multi-step operations",
+        "description": "**`transaction(handler)`** wraps multiple queries in a single MySQL transaction. It automatically commits on success and rolls back on any error.\n\nThe `trx` object passed to the handler is a `SqlExecutor` with a `.table()` method — use it exactly like `db()` but scoped to the transaction connection.\n\n---\n\n```js\nimport { transaction } from './services/databaseService.js';\n\nawait transaction(async trx => {\n    const { id: sectionId } = await trx.table('sections').insert({\n        artifactId,\n        title: 'Introduction'\n    });\n\n    await trx.table('sectionItems').insert({\n        sectionId,\n        content: 'Hello world'\n    });\n\n    await trx.table('artifacts')\n        .where('id', artifactId)\n        .update({ sectionCount: raw('sectionCount + 1') });\n});\n// All three queries committed atomically — or all rolled back on error\n```\n\n---\n\n**Rules:**\n- Always use `trx.table('foo')` inside the handler — never `db('foo')`\n- The tenant context must be active (i.e., called from within a request)\n- Throws `Error: transaction() called without tenant db context` if no context is set",
+        "responses": {
+          "200": { "description": "Reference documentation — not a real endpoint" }
+        }
+      }
+    },
+
+    "/orm/dbSearch": {
+      "get": {
+        "tags": ["Database ORM"],
+        "summary": "dbSearch({ table, column, search, page, limit }) — paginated LIKE search",
+        "description": "**`dbSearch`** performs a paginated `LIKE` search on a single column of a tenant-scoped table. Useful for admin dashboards and autocomplete endpoints.\n\n---\n\n```js\nimport { dbSearch } from './services/databaseService.js';\n\nconst result = await dbSearch({\n    table:  'users',\n    column: 'email',\n    search: 'john',   // wrapped as %john%\n    page:   1,\n    limit:  20\n});\n\n// result.rows  → array of matching rows\n// result.page  → current page\n// result.limit → rows per page\n```\n\n**Parameters:**\n\n| Parameter | Type   | Default | Description |\n|-----------|--------|---------|-------------|\n| `table`   | string | —       | Table to search |\n| `column`  | string | —       | Column to apply `LIKE` against |\n| `search`  | string | `\"\"`    | Search term (wrapped with `%…%`) |\n| `page`    | number | `1`     | Page number (1-based) |\n| `limit`   | number | `100`   | Rows per page |",
+        "responses": {
+          "200": { "description": "Reference documentation — not a real endpoint" }
+        }
+      }
+    },
+
+    "/orm/pool-management": {
+      "get": {
+        "tags": ["Database ORM"],
+        "summary": "Pool management — getTenantDb, tenantCache, tenantExecutor",
+        "description": "These functions are for advanced multi-tenant scenarios where you need direct pool or executor access.\n\n---\n\n**`getTenantDb(tenantId, dbName)`**\n\nReturns a cached MySQL pool bound to `dbName`. `tenantId` is not used for pool keying — `dbName` drives it.\n\n```js\nconst pool = getTenantDb(tenantId, 'acme_db');\n```\n\n---\n\n**`tenantCache(subdomain, dbName)`**\n\nResolves or creates a pool keyed by `subdomain`. Used to associate a subdomain with its database.\n\n```js\nconst pool = tenantCache('acme', 'acme_db');\n```\n\n---\n\n**`tenantExecutor(dbName)`**\n\nCreates a `SqlExecutor` directly from a database name, bypassing context. Useful in background jobs and scripts.\n\n```js\nconst executor = tenantExecutor('acme_db');\nconst rows = await executor.table('users').where('active', 1).select('id', 'email');\n```\n\n---\n\n**`getConnection(dbName?)`**\n\nCreates a one-off non-pooled connection. Caller must call `.end()`. Use for schema operations, `CREATE DATABASE`, or multi-statement admin SQL.\n\n```js\nconst conn = await getConnection('acme_db');\ntry {\n    await conn.execute('ALTER TABLE users ADD COLUMN phone VARCHAR(20)');\n} finally {\n    await conn.end();\n}\n```",
+        "responses": {
+          "200": { "description": "Reference documentation — not a real endpoint" }
         }
       }
     }
