@@ -24,7 +24,7 @@ const IGNORE = new Set([
 
 /**
  * Dynamically load and mount route files into the Express app
- * @param {import("express").Express} app
+ * @param {import("express").Express | import("express").Router} app
  * @param {string} routesDir
  */
 export async function loadRoutes(app, routesDir) {
@@ -69,7 +69,8 @@ export async function loadRoutes(app, routesDir) {
         }
 
         if (testing) console.log(`Mounting ${file} from ${filePath} → ${basePath}`);
-        app.use(basePath, router);
+        // app.use(basePath, router);
+        app.use(`/api${basePath}`, router);
 
         // Drill down into the router stack
         try {

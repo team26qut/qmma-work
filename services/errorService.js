@@ -6,7 +6,6 @@ import {
     log
 } from './coreServices.js';
 
-import { dbMaster } from "./databaseService.js";
 
 // ANSI colors
 const RED = "\x1b[31m";
@@ -147,7 +146,7 @@ export async function logError(
             };
         }
 
-        const newError = await dbMaster('errors').insert({
+        const newError = await db('errors').insert({
             origin: safeText(source, 255),
             tenantId: context.getStore()?.tenantId || null,
             userId: context.getStore()?.userId || null,

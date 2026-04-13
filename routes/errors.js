@@ -151,7 +151,7 @@ router.post('/getEvent', async function (req, res, next) {
 
     try {
         // Retrieve event details from the database
-        const eventDetails = await dbMaster('errors')
+        const eventDetails = await db('errors')
             .where('id', '=', eventId)
             .first();
 
