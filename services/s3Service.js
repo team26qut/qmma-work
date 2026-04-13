@@ -68,7 +68,7 @@ async function resolveDuplicateName(bucket, key) {
 
 /** Create a single S3 client instance */
 export const s3Client = new S3Client({
-    region: "us-east-1",
+    region: "ap-southeast-2",
     endpoint: process.env.S3_ENDPOINT,
     credentials: {
         accessKeyId: process.env.S3_ACCESS_KEY,
