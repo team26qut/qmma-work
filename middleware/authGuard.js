@@ -9,21 +9,24 @@ import {
 
 const API_KEY = env.API_KEY;
 
-const WHITELIST = [
-    "/health",
-    "/public/",
+// Only /api paths need to be whitelisted here now —
+// non-API paths (health, docs, assets, favicon) never reach the guard.
+const WHITELIST_EXACT = new Set([
+    "/system/health",
+]);
+
+const WHITELIST_PREFIX = [
     "/user/register",
     "/user/login",
     "/system/heartbeat",
     "/errors/logError",
-    "/docs",
-    "/docs/",
 ];
 
 export async function authGuard(req, res, next) {
 
     const testing = false
 
+    if (testing) console.log('🔍 AUTH HIT:', req.method, req.path);
     if (testing) console.log('Request Body at Auth: ', req.body)
 
     const origin = req.get("origin");
@@ -60,16 +63,20 @@ export async function authGuard(req, res, next) {
     // WHITELISTED ROUTES
     // ───────────────────────────────────────────────
 
-    if (WHITELIST.some(path => req.path.startsWith(path))) {
-        return context.run(
-            {
-                dbName: env.DATABASE_NAME,
-                userId: null,
-                req
-            },
-            next
-        );
+    if (WHITELIST_EXACT.has(req.path) || WHITELIST_PREFIX.some(p => req.path.startsWith(p))) {
+        return context.run({ dbName: env.DATABASE_NAME, userId: null, req }, next);
     }
+
+    // if (WHITELIST.some(path => req.path.startsWith(path))) {
+    //     return context.run(
+    //         {
+    //             dbName: env.DATABASE_NAME,
+    //             userId: null,
+    //             req
+    //         },
+    //         next
+    //     );
+    // }
 
     // ───────────────────────────────────────────────
     // AUTHENTICATED ROUTES
