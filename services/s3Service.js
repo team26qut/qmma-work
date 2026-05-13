@@ -68,13 +68,11 @@ async function resolveDuplicateName(bucket, key) {
 
 /** Create a single S3 client instance */
 export const s3Client = new S3Client({
-    region: "us-east-1",
-    endpoint: process.env.S3_ENDPOINT,
+    region: process.env.S3_REGION,
     credentials: {
         accessKeyId: process.env.S3_ACCESS_KEY,
         secretAccessKey: process.env.S3_SECRET_KEY,
     },
-    forcePathStyle: true,
 });
 
 //                                            ──────────── END ────────────
@@ -307,7 +305,7 @@ export class BucketWrapper {
 
             key = `${cleanPath}/${safeName}`;
 
-            // CRITICAL: always force Buffer
+            //CRITICAL: always force Buffer
             body = Buffer.isBuffer(file.data)
                 ? file.data
                 : Buffer.from(file.data);
