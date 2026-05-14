@@ -2,6 +2,8 @@
   "ExpandedNodes": [
     "",
     "\\react",
+    "\\react\\src",
+    "\\react\\src\\context",
     "\\routes",
     "\\scripts",
     "\\services"

@@ -230,6 +230,58 @@ function ArtifactFileUpload({ official_reg_no, registration_collection_no }) {
     );
 }
 
+// ── Artifact Delete Form ───────────────────────────────────────────────────
+function ArtifactDeleteForm({ artifact, onCancel, onDeleted }) {
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
+
+    const handleDelete = async () => {
+        setLoading(true);
+        setError(null);
+
+        try {
+            const data = await api('/api/artifacts/delete', {
+                uuid: artifact.uuid
+            });
+
+            if (data.error) {
+                setError(data.msg || 'Delete failed');
+            } else {
+                onDeleted?.();
+            }
+        } catch {
+            setError('Network error');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <div className="delete-form">
+            <p>
+                Delete <strong>{artifact.official_reg_no}</strong>?
+                This cannot be undone.
+            </p>
+
+            {error && <p className="error-text">{error}</p>}
+
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <button onClick={onCancel} disabled={loading}>
+                    Cancel
+                </button>
+
+                <button
+                    className="danger-button"
+                    onClick={handleDelete}
+                    disabled={loading}
+                >
+                    {loading ? 'Deleting...' : 'Confirm Delete'}
+                </button>
+            </div>
+        </div>
+    );
+}
+
 // ── New Entry modal content ───────────────────────────────────────────────────
 function NewArtifactModal({ onCreated, onClose }) {
     const [loading,      setLoading]      = useState(false);
@@ -309,6 +361,7 @@ function NewArtifactModal({ onCreated, onClose }) {
 function ArtifactDetailPanel({ artifact, onRefresh, onClose }) {
     const [loading,  setLoading]  = useState(false);
     const [feedback, setFeedback] = useState(null);
+    const [showDelete, setShowDelete] = useState(false);
 
     const handleSave = async form => {
         setLoading(true); setFeedback(null);
@@ -345,7 +398,28 @@ function ArtifactDetailPanel({ artifact, onRefresh, onClose }) {
             <ArtifactFileUpload
                 official_reg_no={artifact.official_reg_no}
                 registration_collection_no={artifact.registration_collection_no}
-            />
+            /> 
+            <div className="af-detail-divider" />
+            {!showDelete && (
+                <div style={{ marginTop: '1rem' }}>
+                    <button className="btn-small btn-danger" 
+                        onClick={() => setShowDelete(true)}
+                    >
+                        Delete Artifact
+                    </button>
+                </div>
+            )}
+            {showDelete && (
+                <ArtifactDeleteForm
+                    artifact={artifact}
+                    onCancel={() => setShowDelete(false)}
+                    onDeleted={() => {
+                        setShowDelete(false);
+                        onRefresh?.();
+                        onClose?.();
+                    }}
+                />
+            )}
         </div>
     );
 }
@@ -365,7 +439,10 @@ export default function Artifacts() {
     const fetchArtifacts = useCallback(async (q, p) => {
         setLoading(true);
         try {
-            const data = await api('/api/artifacts/search', { search: q, page: p, limit: PAGE_SIZE });
+            const { search, filters } = parseSearch(q);
+
+            const data = await api('/api/artifacts/search', { search, filters, page: p, limit: PAGE_SIZE });
+
             setRows(data?.data?.rows   ?? []);
             setTotalCount(data?.data?.count ?? 0);
         } catch {
@@ -388,6 +465,73 @@ export default function Artifacts() {
         setExpandedId(null);
         fetchArtifacts(search, newPage);
     };
+
+    const parseSearch = (input) => {
+
+        const filters = {};
+        const freeText = [];
+
+        const aliases = {
+            id: 'id',
+            name: 'title',
+            artist: 'artist_manufacturer',
+            material: 'materials',
+            reg: 'official_reg_no',
+            notes: 'registrar_date_notes',
+            donor: 'donor_names'
+        };
+
+        const validColumns = [
+            'id',
+            'other_number',
+            'official_reg_no',
+            'registration_collection_no',
+            'collection_type',
+            'title',
+            'artist_manufacturer',
+            'materials',
+            'dimensions',
+            'location',
+            'donor_names',
+            'registrar_date_notes',
+            ...Object.keys(aliases)
+        ];
+
+        input.split(' ').forEach(term => {
+
+            const eqIndex = term.indexOf('=');
+
+            // no equals
+            if (eqIndex <= 0) {
+                freeText.push(term);
+                return;
+            }
+
+            const rawKey = term.slice(0, eqIndex).trim();
+
+            // not a valid filter key
+            if (!validColumns.includes(rawKey)) {
+                freeText.push(term);
+                return;
+            }
+
+            const value = term.slice(eqIndex + 1).trim();
+
+            if (!value) return;
+
+            const actualKey = aliases[rawKey] || rawKey;
+
+            filters[actualKey] = value.trim();
+
+        });
+
+        return {
+            search: freeText.join(' ').trim(),
+            filters
+        };
+
+    };
+
 
     const toggleExpand = id => setExpandedId(prev => prev === id ? null : id);
 

@@ -122,7 +122,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 71,
-          "SelectedChildIndex": 10,
+          "SelectedChildIndex": 14,
           "Children": [
             {
               "$type": "Document",
@@ -135,8 +135,23 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-05-13T01:48:49.849Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
             },
             {
               "$type": "Document",
@@ -148,8 +163,7 @@
               "RelativeToolTip": "routes\\template.js",
               "ViewState": "AgIAAGIAAAAAAAAAAAAYwHMAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-05-13T11:44:31.964Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T11:44:31.964Z"
             },
             {
               "$type": "Document",
@@ -174,8 +188,7 @@
               "RelativeToolTip": "app.js",
               "ViewState": "AgIAACoAAAAAAAAAAAAtwDwAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-05-13T11:43:21.847Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T11:43:21.847Z"
             },
             {
               "$type": "Document",
@@ -187,8 +200,7 @@
               "RelativeToolTip": "services\\templateService.js",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-05-13T09:41:09.423Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T09:41:09.423Z"
             },
             {
               "$type": "Document",
@@ -200,8 +212,7 @@
               "RelativeToolTip": "services\\responseService.js",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-05-13T09:41:06.552Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T09:41:06.552Z"
             },
             {
               "$type": "Document",
@@ -213,8 +224,7 @@
               "RelativeToolTip": "react\\src\\pages\\Upload.jsx",
               "ViewState": "AgIAAKgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2026-05-13T09:29:11.771Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T09:29:11.771Z"
             },
             {
               "$type": "Document",
@@ -226,8 +236,7 @@
               "RelativeToolTip": "react\\src\\App.jsx",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2026-05-13T09:29:00.004Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T09:29:00.004Z"
             },
             {
               "$type": "Document",
@@ -239,8 +248,7 @@
               "RelativeToolTip": "routes\\files.js",
               "ViewState": "AgIAAJcAAAAAAAAAAAASwKMAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-05-13T09:25:48.58Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T09:25:48.58Z"
             },
             {
               "$type": "Document",
@@ -252,8 +260,7 @@
               "RelativeToolTip": "types\\services.d.ts",
               "ViewState": "AgIAABYAAAAAAAAAAAAlwC4AAAACAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
-              "WhenOpened": "2026-05-13T09:24:04.505Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T09:24:04.505Z"
             },
             {
               "$type": "Document",
@@ -263,7 +270,7 @@
               "RelativeDocumentMoniker": "services\\s3Service.js",
               "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\s3Service.js",
               "RelativeToolTip": "services\\s3Service.js",
-              "ViewState": "AgIAAEEBAAAAAAAAAAAqwFYBAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFYBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-05-13T06:01:01.794Z",
               "EditorCaption": ""
@@ -278,8 +285,7 @@
               "RelativeToolTip": "routes\\artifacts.js",
               "ViewState": "AgIAAIkAAAAAAAAAAAAYwJoAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-05-13T06:00:27.1Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T06:00:27.1Z"
             },
             {
               "$type": "Document",
@@ -291,8 +297,7 @@
               "RelativeToolTip": "react\\src\\pages\\Artifacts.jsx",
               "ViewState": "AgIAAJAAAAAAAAAAAAAtwKgAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2026-05-13T04:18:16.928Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T04:18:16.928Z"
             },
             {
               "$type": "Document",
@@ -317,8 +322,7 @@
               "RelativeToolTip": "services\\coreServices.js",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-05-13T01:38:51.043Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T01:38:51.043Z"
             },
             {
               "$type": "Document",
@@ -330,8 +334,7 @@
               "RelativeToolTip": "services\\encryptionService.js",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-05-13T01:32:24.797Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T01:32:24.797Z"
             },
             {
               "$type": "Document",
@@ -343,8 +346,7 @@
               "RelativeToolTip": "public\\stylesheets\\style.css",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2026-05-13T03:23:21.835Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T03:23:21.835Z"
             },
             {
               "$type": "Document",
@@ -369,8 +371,7 @@
               "RelativeToolTip": "services\\databaseService.js",
               "ViewState": "AgIAAP0GAAAAAAAAAAAAABcHAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-05-13T01:39:02.607Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T01:39:02.607Z"
             },
             {
               "$type": "Document",
@@ -382,8 +383,7 @@
               "RelativeToolTip": "routes\\data.js",
               "ViewState": "AgIAACQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-05-13T01:36:59.094Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T01:36:59.094Z"
             },
             {
               "$type": "Document",
@@ -395,8 +395,7 @@
               "RelativeToolTip": "react\\src\\pages\\Register.jsx",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2026-05-13T01:28:00.645Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T01:28:00.645Z"
             },
             {
               "$type": "Document",
@@ -412,22 +411,6 @@
               "EditorCaption": ""
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
-            },
-            {
               "$type": "Document",
               "DocumentIndex": 22,
               "Title": "user.js",
@@ -437,8 +420,7 @@
               "RelativeToolTip": "routes\\user.js",
               "ViewState": "AgIAADoDAAAAAAAAAAAIwFEDAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-05-13T00:23:27.724Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T00:23:27.724Z"
             },
             {
               "$type": "Document",
@@ -450,8 +432,7 @@
               "RelativeToolTip": "react\\src\\pages\\Login.jsx",
               "ViewState": "AgIAAC8AAAAAAAAAAAD4vzsAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2026-05-13T00:11:44.558Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T00:11:44.558Z"
             },
             {
               "$type": "Document",
@@ -463,8 +444,7 @@
               "RelativeToolTip": "package-lock.json",
               "ViewState": "AgIAACcBAAAAAAAAAAAmwCoBAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-05-13T01:17:41.102Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T01:17:41.102Z"
             },
             {
               "$type": "Document",
@@ -476,8 +456,7 @@
               "RelativeToolTip": "documentation\\openapi.json",
               "ViewState": "AgIAAJ8AAAAAAAAAAAAmwK4AAAATAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-05-13T00:23:44.72Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T00:23:44.72Z"
             },
             {
               "$type": "Document",
@@ -506,8 +485,7 @@
               "RelativeToolTip": "react\\index.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-05-13T00:09:51.513Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-13T00:09:51.513Z"
             }
           ]
         }

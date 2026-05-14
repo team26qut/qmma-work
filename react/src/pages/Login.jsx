@@ -73,9 +73,6 @@ export default function Login() {
                 >
                     {loading ? 'Signing in…' : 'Sign In'}
                 </button>
-                <p className="form-footer">
-                    Don't have an account? <Link to="/register">Register</Link>
-                </p>
             </div>
         </div>
     );

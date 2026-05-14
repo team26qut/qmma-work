@@ -1775,3 +1775,89 @@ html[data-theme="dark"].af-detail-row td {
 .switch input:checked + .slider:before {
     transform: translateX(24px);
 }
+
+
+
+
+
+
+
+
+
+
+.delete-form {
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #eee;
+    max-width: 420px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    font-family: inherit;
+}
+
+/* text block */
+.delete-form p {
+    margin: 0 0 0.75rem 0;
+    line-height: 1.4;
+    color: #333;
+}
+
+/* error message */
+.delete-form .error-text {
+    margin-top: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: #ffe8e8;
+    border: 1px solid #ffcccc;
+    color: #b00020;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+/* button row */
+.delete-form > div:last-child {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+/* cancel button */
+.delete-form button:first-child {
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: #f9f9f9;
+    color: #333;
+    cursor: pointer;
+    transition: background 0.15s ease, border 0.15s ease;
+}
+
+.delete-form button:first-child:hover:not(:disabled) {
+    background: #f0f0f0;
+    border-color: #ccc;
+}
+
+/* danger button */
+.delete-form .danger-button {
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    border: none;
+    background: #d64545;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.delete-form .danger-button:hover:not(:disabled) {
+    background: #b83434;
+}
+
+.delete-form .danger-button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.delete-form .danger-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
