@@ -11,6 +11,7 @@ import {
     CreateBucketCommand,
     DeleteBucketCommand, PutBucketPolicyCommand
 } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import {db} from "./databaseService.js";
 import {log} from "./coreServices.js";
 
@@ -445,6 +446,20 @@ export class BucketWrapper {
     }
 
     //                                            ──────────── END ────────────
+
+    async getSignedUrl(key, expiresIn = 300) {
+        const cmd = new GetObjectCommand({
+            Bucket: this.bucket,
+            Key: key,
+        });
+
+        return await getSignedUrl(s3Client, cmd, {
+            expiresIn,
+        });
+    }
+
+    //                                            ──────────── END ────────────
+
 
     /**
      * List files and folders under a prefix.

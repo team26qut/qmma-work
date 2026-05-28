@@ -43,11 +43,6 @@ function api(path, body) {
     }).then(r => r.json());
 }
 
-function s3Key(official_reg_no, registration_collection_no) {
-    const parts = [official_reg_no, registration_collection_no].filter(Boolean);
-    return parts.length ? parts.join(' - ') : null;
-}
-
 function clip(str, n = 42) {
     if (!str) return null;
     return str.length > n ? str.slice(0, n) + '…' : str;
@@ -61,8 +56,8 @@ function emptyForm() {
 function Modal({ open, onClose, title, children }) {
     if (!open) return null;
     return (
-        <div className="modal-backdrop">
-            <div className="modal-content modal-wide">
+        <div className="modal-backdrop" onClick={onClose}>
+            <div className="modal-content modal-wide" onClick={(e) => e.stopPropagation()}>
                 <div className="modal-header">
                     <h2>{title}</h2>
                     <button className="modal-close" onClick={onClose}>✕</button>
@@ -140,54 +135,261 @@ function ArtifactForm({ initial = {}, onSubmit, onCancel, submitLabel = 'Save', 
     );
 }
 
+function GalleryWrapper({ uuid, uploadedFiles, setUploadedFiles, refreshKey }) {
+    const [loading, setLoading] = useState(true);
+
+    const removeFileFromList = async (id) => {
+        setUploadedFiles((prev) =>
+            prev.filter((f) => f.id !== id)
+        );
+
+        try {
+            const target = uploadedFiles?.find((f) => f.id === id);
+
+            if (!target?.key) return;
+
+            await api("/api/artifacts/removeS3Media", {
+                key: target.key,
+            });
+        } catch (err) {
+            console.error("S3 DELETE FAILED:", err);
+        }
+    };
+
+    const openFile = ({ url }) => {
+        if (!url) return;
+
+        window.open(url);
+    };
+
+    // Runs every time uuid or refresh keyChanges
+    useEffect(() => {
+        if (!uuid) return;
+
+        const fetchMedia = async () => {
+            try {
+                setLoading(true);
+
+                // API helper function wouldnt work here idk why
+                const res = await fetch("/api/artifacts/download", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ uuid }),
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                    console.error("failed to get files");
+                    return;
+                }
+
+                if (data?.data?.files) {
+                    const files = data.data.files.map((file) => ({
+                        ...file,
+                        id: crypto.randomUUID(),
+                    }));
+
+                    setUploadedFiles(files);
+                } else {
+                    setUploadedFiles([]);
+                }
+            } catch (err) {
+                console.error(err);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchMedia();
+    }, [uuid, refreshKey]);
+
+    // Just template for the media files in the gallery
+    const MediaThumb = ({ file, onClick, onRemove }) => {
+        const handleClick = () => onClick?.(file);
+
+        const handleRemove = (e) => {
+            e.stopPropagation();
+
+            const ok = window.confirm("Remove this file?");
+            if (!ok) return;
+
+            onRemove?.(file.id);
+        };
+
+        const fileName = file.key?.split("/").pop();
+
+        return (
+            <div className="media-item" data-name={fileName} onClick={handleClick}>
+                <div className="media-content">
+                    <img src={file.url} alt={fileName || "file"} />
+                </div>
+                <button className="media-remove" onClick={handleRemove} type="button">
+                    X
+                </button>
+            </div>
+        );
+    };
+
+    // Maps all the media files in array to thumbnails in gallery
+    return (
+        <div>
+            <div className="af-upload-label">Media Gallery</div>
+
+            { loading ? ( <p>Loading...</p> ) 
+            : (
+                <div className="media-grid">
+                    {(uploadedFiles ?? []).map((f) => (
+                        <MediaThumb
+                            key={f.id}
+                            file={f}
+                            onClick={openFile}
+                            onRemove={removeFileFromList}
+                        />
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}
+
 // ── File upload zone ──────────────────────────────────────────────────────────
-function ArtifactFileUpload({ official_reg_no, registration_collection_no }) {
+function ArtifactMedia({ uuid }) {
     const [dragOver,  setDragOver]  = useState(false);
-    const [file,      setFile]      = useState(null);
+    const [previewFiles, setPreviewFiles] = useState([]); // Locally stored
+    const [uploadedFiles, setUploadedFiles] = useState([]); // S3 bucket
     const [uploading, setUploading] = useState(false);
     const [result,    setResult]    = useState(null);
+    const [refreshKey, setRefreshKey] = useState(0);
+
     const inputRef = useRef(null);
 
-    const key = s3Key(official_reg_no, registration_collection_no);
+    // Multi select drag n drop of files
+    const pickFiles = (newFiles) => {
+        const filesArray = Array.from(newFiles).filter(f => f instanceof File);
 
-    const pickFile = f => { setFile(f); setResult(null); };
+        const mapped = filesArray.map(file => ({
+            id: crypto.randomUUID(),
+            file,
+            name: file.name,
+            type: file.type,
+            previewUrl: URL.createObjectURL(file)
+        }));
+
+        setPreviewFiles(prev => [...prev, ...mapped]);
+        setResult(null);
+    };
+
+    // Like the one in gallery
+    const removeFileFromList = (id) => {
+        setPreviewFiles(prev => {
+            const target = prev.find(f => f.id === id);
+
+            if (target?.previewUrl?.startsWith("blob:")) {
+                URL.revokeObjectURL(target.previewUrl);
+            }
+
+            return prev.filter(f => f.id !== id);
+        });
+    };
 
     const onDrop = e => {
-        e.preventDefault(); setDragOver(false);
-        const f = e.dataTransfer.files?.[0];
-        if (f) pickFile(f);
+        e.preventDefault();
+        setDragOver(false);
+
+        if (e.dataTransfer.previewFiles?.length) {
+            pickFiles(e.dataTransfer.previewFiles);
+        }
     };
 
     const handleUpload = async () => {
-        if (!file) return;
-        setUploading(true); setResult(null);
+        if (previewFiles.length === 0) return;
+
+        setUploading(true);
+        setResult(null);
+
         try {
-            const fd = new FormData();
-            fd.append('file', file);
-            fd.append('official_reg_no', official_reg_no || '');
-            fd.append('registration_collection_no', registration_collection_no || '');
-            const res  = await fetch('/api/artifacts/upload', { method: 'POST', credentials: 'include', body: fd });
-            const data = await res.json();
-            if (!res.ok || data.error) {
-                setResult({ ok: false, msg: data.msg || 'Upload failed' });
-            } else {
-                setResult({ ok: true, msg: `Uploaded → Artifacts/${key || 'uncategorised'}/${file.name}` });
-                setFile(null);
-                if (inputRef.current) inputRef.current.value = '';
+            const uploads = previewFiles.map(async (item) => {
+
+                // Cant use api helper because not json, need form data for files
+                const fd = new FormData();
+                fd.append('file', item.file);
+                fd.append('uuid', uuid);
+
+                const res = await fetch('/api/artifacts/upload', {
+                    method: 'POST',
+                    credentials: 'include',
+                    body: fd
+                });
+
+                const data = await res.json();
+
+                if (!res.ok || data.error) {
+                    throw new Error(data.msg || 'Upload failed');
+                }
+
+                return {
+                    id: item.id,
+                    name: item.name,
+                    type: item.type,
+                    size: item.file?.size,
+                    previewUrl: item.previewUrl,
+                    s3Key: data.path
+                };
+            });
+
+            const results = await Promise.all(uploads);
+
+            setResult({
+                ok: true,
+                msg: `Uploaded ${results.length} file(s)`
+            });
+
+            setPreviewFiles([]);
+            setRefreshKey(prev => prev + 1);
+
+            if (inputRef.current) {
+                inputRef.current.value = '';
             }
-        } catch {
-            setResult({ ok: false, msg: 'Network error' });
+
+        } catch (err) {
+            setResult({
+                ok: false,
+                msg: err.message
+            });
         } finally {
             setUploading(false);
         }
     };
 
+    const FileThumb = ({ file }) => {
+        const handleRemove = (e) => { e.stopPropagation(); removeFileFromList?.(file.id); };
+
+        return (
+            <div className="media-item">
+                <div className="media-content">
+                    {file.type?.startsWith("image/") ? <img src={file.previewUrl} alt={file.name} /> : <div className="media-fallback">{file.name}</div>}
+                </div>
+                <button className="media-remove" onClick={handleRemove} type="button">X</button>
+            </div>
+        );
+    };
+
+    const PreviewWrapper = () => (
+        <div className="media-grid">
+            {previewFiles.map(f => (
+                <FileThumb key={f.id} file={f} />
+            ))}
+        </div>
+    );
+
     return (
         <div className="af-upload-section">
             <div className="af-upload-label">
                 Attach files
-                {key && <span className="af-upload-path">→ Artifacts / {key} /</span>}
-                {!key && <span className="af-upload-path af-upload-path-warn">fill in Reg No to set path</span>}
+                {uuid && <span className="af-upload-path">→ Artifacts / {uuid} /</span>}
             </div>
             <div
                 className={`af-dropzone${dragOver ? ' af-dropzone-over' : ''}`}
@@ -201,22 +403,23 @@ function ArtifactFileUpload({ official_reg_no, registration_collection_no }) {
                 <input
                     ref={inputRef}
                     type="file"
+                    multiple
                     style={{ display: 'none' }}
-                    onChange={e => { const f = e.target.files?.[0]; if (f) pickFile(f); }}
+                    onChange={e => {
+                        if (e.target.files?.length) {
+                            pickFiles(e.target.files);
+                        }
+                    }}
                 />
-                {file ? (
-                    <span className="af-dropzone-file">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                        {file.name}
-                        <span className="af-dropzone-size">({(file.size / 1024).toFixed(1)} KB)</span>
-                    </span>
+                {previewFiles.length ? (
+                    <PreviewWrapper/>
                 ) : (
                     <span className="af-dropzone-hint">
                         {dragOver ? 'Drop to attach' : 'Drag & drop or click to browse — any file type'}
                     </span>
                 )}
             </div>
-            {file && (
+            {!!previewFiles.length && (
                 <button className="btn-small af-upload-btn" onClick={handleUpload} disabled={uploading}>
                     {uploading ? 'Uploading…' : 'Upload'}
                 </button>
@@ -226,6 +429,12 @@ function ArtifactFileUpload({ official_reg_no, registration_collection_no }) {
                     {result.msg}
                 </p>
             )}
+            <GalleryWrapper
+                uuid={uuid}
+                uploadedFiles={uploadedFiles}
+                setUploadedFiles={setUploadedFiles}
+                refreshKey={refreshKey}
+            />
         </div>
     );
 }
@@ -310,27 +519,17 @@ function NewArtifactModal({ onCreated, onClose }) {
         }
     };
 
-    const handleAddAnother = () => {
-        setCreated(null);
-        setLiveRegNo('');
-        setLiveColNo('');
-    };
-
     if (created) {
         return (
             <div>
                 <p className="success-text" style={{ marginBottom: '1.25rem' }}>
                     ✓ Artifact <strong>{created.official_reg_no}</strong> created successfully.
                 </p>
-                <ArtifactFileUpload
-                    official_reg_no={created.official_reg_no}
-                    registration_collection_no={created.registration_collection_no}
-                />
+                <p>
+                    Upload Media via the Entry
+                </p>
                 <div className="af-form-actions" style={{ marginTop: '1.25rem' }}>
-                    <button className="btn-primary btn-compact" onClick={handleAddAnother}>
-                        + Add Another
-                    </button>
-                    <button className="btn-secondary btn-compact" onClick={onClose}>
+                    <button className="btn-primary btn-compact" onClick={onClose}>
                         Done
                     </button>
                 </div>
@@ -349,10 +548,6 @@ function NewArtifactModal({ onCreated, onClose }) {
             />
             {error && <p className="error-text" style={{ marginTop: '0.5rem' }}>{error}</p>}
             <div className="af-detail-divider" />
-            <ArtifactFileUpload
-                official_reg_no={liveRegNo}
-                registration_collection_no={liveColNo}
-            />
         </div>
     );
 }
@@ -395,10 +590,7 @@ function ArtifactDetailPanel({ artifact, onRefresh, onClose }) {
                 </p>
             )}
             <div className="af-detail-divider" />
-            <ArtifactFileUpload
-                official_reg_no={artifact.official_reg_no}
-                registration_collection_no={artifact.registration_collection_no}
-            /> 
+            <ArtifactMedia uuid={artifact.uuid}/> 
             <div className="af-detail-divider" />
             {!showDelete && (
                 <div style={{ marginTop: '1rem' }}>

@@ -121,45 +121,37 @@ router.post('/import', async function (req, res, next) {
 
 router.post("/upload", async (req, res) => {
 
-    const underConstruction = false;
     const testing = true;
-    const {
-        official_reg_no,
-        registration_collection_no,
-        ...reqBody } = req.body;
-    const file = req.files?.file;
 
-    // ───── Testing ─────
+    const file = req.files?.file;
+    const { uuid } = req.body;
+
 
     if (testing) {
-        print("Artifact Upload Endpoint hit");
-        log({reqBody})
+        console.log("Artifact Upload Endpoint hit");
+        console.log(req.body);
     }
 
-    if (underConstruction) { respond.UC(res) }
+    if (!file) {
+        return respond.badRequest(req, res, "No files provided");
+    }
 
-    // ──── End Testing ────
+    if (!uuid) {
+        return respond.badRequest(req, res, "Missing uuid");
+    }
 
     try {
+        await s3(req.bucket).upload(
+            `Artifacts/${uuid}/`,
+            file,
+        );
 
-        if (!file) return respond.badRequest( req, res, "No files provided" );
-
-        // await s3(req.bucket).upload('users',
-        //     file,
-        //     userId
-        // );
-
-        const parts = [official_reg_no, registration_collection_no].filter(Boolean);
-        const key   = parts.length ? parts.join(' - ') : 'uncategorised';
-
-        await s3(req.bucket).upload(`Artifacts/${key}/`, file, req.userId);
-        respond.ok(res, { path: `Artifacts/${key}/${file.name}` });
-
+        return respond.ok(res, {
+            path: `Artifacts/${uuid}/${file.name}`
+        });
     } catch (error) {
         await respond.error(req, res, error);
     }
-
-
 });
 
 // BUGS:
@@ -167,6 +159,61 @@ router.post("/upload", async (req, res) => {
 // TODO:
 
 // NOTES:
+
+// ──────────────────────────────────────────────────────── END ────────────────────────────────────────────────────────
+
+
+router.post("/download", async (req, res) => {
+
+    const { uuid } = req.body;
+
+    const prefix = `Artifacts/${uuid}`;
+
+    try {
+
+        const result = await s3(req.bucket).list(prefix);
+
+        const files = await Promise.all(
+            result.files.map(async (file) => {
+
+                const key = `${result.path}${file.name}`;
+
+                return {
+                    key,
+                    url: await s3(req.bucket).getSignedUrl(key)
+                };
+            })
+        );
+
+        console.log(result);
+        return respond.ok(res, { files });
+
+    } catch (error) {
+        console.error("DOWNLOAD ERROR:", error);
+        await respond.error(req, res, error);
+    }
+});
+
+// ──────────────────────────────────────────────────────── END ────────────────────────────────────────────────────────
+
+
+router.post("/removeS3Media", async (req, res) => {
+    try {
+        const { key } = req.body;
+
+        if (!key) {
+            return res.status(400).json({ error: "Missing key" });
+        }
+
+        await s3(req.bucket).delete(key);
+
+        return res.json({ ok: true });
+    } catch (error) {
+        console.error("S3 DELETE ERROR:", error);
+        return res.status(500).json({ error: "server error" });
+    }
+});
+
 
 // ──────────────────────────────────────────────────────── END ────────────────────────────────────────────────────────
 router.post("/update", async (req, res) => {
@@ -281,11 +328,13 @@ router.post("/search", async (req, res) => {
     const underConstruction = false;
     const testing = true;
 
+    console.log("hello!");
+
     // ───── Testing ─────
 
     if (testing) {
         print("Artifact Upload Endpoint hit");
-        // log({reqBody})
+        //log({reqBody})
         console.log('Request Body:', JSON.stringify(req.body, null, 2));
     }
 

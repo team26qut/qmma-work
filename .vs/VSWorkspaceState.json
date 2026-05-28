@@ -4,9 +4,11 @@
     "\\react",
     "\\react\\src",
     "\\react\\src\\context",
+    "\\react\\src\\pages",
     "\\routes",
     "\\scripts",
     "\\services"
   ],
+  "SelectedNode": "\\routes\\artifacts.js",
   "PreviewInSolutionExplorer": false
 }
