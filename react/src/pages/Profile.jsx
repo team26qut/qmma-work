@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useTheme } from '../context/ThemeContext.jsx';
 
 export default function Profile() {
     const { user, login } = useAuth();
+    const { darkMode, toggleDarkMode } = useTheme();
 
     const [form, setForm] = useState({
         firstName: '',
@@ -74,7 +76,25 @@ export default function Profile() {
 
     return (
         <div className="page">
-            <h1>Edit Profile</h1>
+            <div className="page-header">
+                <h1>Edit Profile</h1>
+
+                <div className="toggle-switch">
+                    <span>Light</span>
+
+                    <label className="switch">
+                        <input
+                            id="themeToggle"
+                            type="checkbox"
+                            checked={darkMode}
+                            onChange={toggleDarkMode}
+                        />
+                        <span className="slider"></span>
+                    </label>
+
+                    <span>Dark</span>
+                </div>
+            </div>
             <div className="card">
                 <div className="form-row">
                     <div className="form-group">

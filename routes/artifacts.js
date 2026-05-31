@@ -121,45 +121,37 @@ router.post('/import', async function (req, res, next) {
 
 router.post("/upload", async (req, res) => {
 
-    const underConstruction = false;
     const testing = true;
-    const {
-        official_reg_no,
-        registration_collection_no,
-        ...reqBody } = req.body;
-    const file = req.files?.file;
 
-    // ───── Testing ─────
+    const file = req.files?.file;
+    const { uuid } = req.body;
+
 
     if (testing) {
-        print("Artifact Upload Endpoint hit");
-        log({reqBody})
+        console.log("Artifact Upload Endpoint hit");
+        console.log(req.body);
     }
 
-    if (underConstruction) { respond.UC(res) }
+    if (!file) {
+        return respond.badRequest(req, res, "No files provided");
+    }
 
-    // ──── End Testing ────
+    if (!uuid) {
+        return respond.badRequest(req, res, "Missing uuid");
+    }
 
     try {
+        await s3(req.bucket).upload(
+            `Artifacts/${uuid}/`,
+            file,
+        );
 
-        if (!file) return respond.badRequest( req, res, "No files provided" );
-
-        // await s3(req.bucket).upload('users',
-        //     file,
-        //     userId
-        // );
-
-        const parts = [official_reg_no, registration_collection_no].filter(Boolean);
-        const key   = parts.length ? parts.join(' - ') : 'uncategorised';
-
-        await s3(req.bucket).upload(`Artifacts/${key}/`, file, req.userId);
-        respond.ok(res, { path: `Artifacts/${key}/${file.name}` });
-
+        return respond.ok(res, {
+            path: `Artifacts/${uuid}/${file.name}`
+        });
     } catch (error) {
         await respond.error(req, res, error);
     }
-
-
 });
 
 // BUGS:
@@ -167,6 +159,61 @@ router.post("/upload", async (req, res) => {
 // TODO:
 
 // NOTES:
+
+// ──────────────────────────────────────────────────────── END ────────────────────────────────────────────────────────
+
+
+router.post("/download", async (req, res) => {
+
+    const { uuid } = req.body;
+
+    const prefix = `Artifacts/${uuid}`;
+
+    try {
+
+        const result = await s3(req.bucket).list(prefix);
+
+        const files = await Promise.all(
+            result.files.map(async (file) => {
+
+                const key = `${result.path}${file.name}`;
+
+                return {
+                    key,
+                    url: await s3(req.bucket).getSignedUrl(key)
+                };
+            })
+        );
+
+        console.log(result);
+        return respond.ok(res, { files });
+
+    } catch (error) {
+        console.error("DOWNLOAD ERROR:", error);
+        await respond.error(req, res, error);
+    }
+});
+
+// ──────────────────────────────────────────────────────── END ────────────────────────────────────────────────────────
+
+
+router.post("/removeS3Media", async (req, res) => {
+    try {
+        const { key } = req.body;
+
+        if (!key) {
+            return res.status(400).json({ error: "Missing key" });
+        }
+
+        await s3(req.bucket).delete(key);
+
+        return res.json({ ok: true });
+    } catch (error) {
+        console.error("S3 DELETE ERROR:", error);
+        return res.status(500).json({ error: "server error" });
+    }
+});
+
 
 // ──────────────────────────────────────────────────────── END ────────────────────────────────────────────────────────
 router.post("/update", async (req, res) => {
@@ -281,11 +328,13 @@ router.post("/search", async (req, res) => {
     const underConstruction = false;
     const testing = true;
 
+    console.log("hello!");
+
     // ───── Testing ─────
 
     if (testing) {
         print("Artifact Upload Endpoint hit");
-        // log({reqBody})
+        //log({reqBody})
         console.log('Request Body:', JSON.stringify(req.body, null, 2));
     }
 
@@ -293,20 +342,80 @@ router.post("/search", async (req, res) => {
 
     // ──── End Testing ────
 
-    const { search = '', page = 1, limit = 200 } = req.body;
-    const offset = (Number(page) - 1) * Number(limit);
-    const like   = `%${search}%`;
+    const { search = '', filters = {}, page = 1, limit = 200 } = req.body;
 
+    const offset = (Number(page) - 1) * Number(limit);
 
     try {
+         const searchableColumns = [
+            'id',
+            'other_number',
+            'official_reg_no',
+            'registration_collection_no',
+            'collection_type',
+            'title',
+            'artist_manufacturer',
+            'materials',
+            'dimensions',
+            'location',
+            'donor_names',
+            'registrar_date_notes'
+        ];
+
         const buildQuery = () => {
             const q = db('artifacts');
-            if (search) {
-                q.whereRaw(
-                    '(official_reg_no LIKE ? OR other_number LIKE ? OR title LIKE ? OR location LIKE ? OR artist_manufacturer LIKE ?)',
-                    [like, like, like, like, like]
-                );
+            if (search?.trim()) {
+                const like = `%${search}%`;
+                q.whereRaw(`
+                    (
+                        official_reg_no LIKE ?
+                        OR other_number LIKE ?
+                        OR registration_collection_no LIKE ?
+                        OR collection_type LIKE ?
+                        OR title LIKE ?
+                        OR artist_manufacturer LIKE ?
+                        OR materials LIKE ?
+                        OR dimensions LIKE ?
+                        OR location LIKE ?
+                        OR donor_names LIKE ?
+                        OR registrar_date_notes LIKE ?
+                    )
+                `, [
+                    like,
+                    like,
+                    like,
+                    like,
+                    like,
+                    like,
+                    like,
+                    like,
+                    like,
+                    like,
+                    like
+                ]);
+
             }
+            Object.entries(filters).forEach(([key, value]) => {
+                if (!value?.toString().trim()) return;
+                // exact id match
+                if (key === 'id') {
+
+                    const idValue = Number(value);
+
+                    if (!Number.isNaN(idValue)) {
+                        q.where('id', idValue);
+                    }
+
+                    return;
+                }
+
+                q.where(
+                    key,
+                    'like',
+                    `%${value}%`
+                );
+
+            });
             return q;
         };
 
@@ -320,6 +429,76 @@ router.post("/search", async (req, res) => {
         await respond.error(req, res, error);
     }
 
+});
+
+// BUGS:
+
+// TODO:
+
+// NOTES:
+
+// ──────────────────────────────────────────────────────── END ────────────────────────────────────────────────────────
+
+router.post('/delete', async function (req, res, next) {
+
+    /* #swagger.tags = ['User']
+       #swagger.description = 'Permanently delete a user. Allowed if: (1) the user is deleting themselves, (2) the requesting user has accessLevel >= 8, or (3) the requesting user has the "Developer" role.'
+       #swagger.parameters['req.body'] = {
+            in: 'body',
+            description: 'User to delete',
+            required: true,
+            schema: {
+                userId: 123
+            }
+       }
+       #swagger.responses[200] = {
+            description: 'User deleted successfully',
+            schema: { msg: 'User 123 deleted successfully' }
+       }
+       #swagger.responses[403] = {
+            description: 'Insufficient permissions to delete this user',
+            schema: { msg: 'Insufficient permissions to delete this user' }
+       }
+       #swagger.responses[404] = {
+            description: 'Target user not found',
+            schema: { msg: 'Target user not found' }
+       }
+       #swagger.responses[400] = {
+            description: 'Bad request or server error',
+            schema: { internalCode: 5001, msg: 'Something went wrong' }
+       }
+    */
+
+    const { uuid } = req.body;
+    console.log(uuid);
+
+    if (!uuid) {
+        return res.status(400).json({
+            error: true,
+            msg: "Missing artifact id"
+        });
+    }
+
+    try {
+        const deleted = await db("artifacts")
+            .where({ uuid })
+            .delete();
+
+        if (!deleted) {
+            return res.status(404).json({
+                error: true,
+                msg: "Artifact not found"
+            });
+        }
+
+        return respond.ok(res, {
+            deleted: true,
+            uuid 
+        });
+
+    } catch (error) {
+        await respond.error(req, res, error);
+    }
 });
 
 // BUGS:

@@ -11,6 +11,7 @@ import {
     CreateBucketCommand,
     DeleteBucketCommand, PutBucketPolicyCommand
 } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import {db} from "./databaseService.js";
 import {log} from "./coreServices.js";
 
@@ -68,13 +69,11 @@ async function resolveDuplicateName(bucket, key) {
 
 /** Create a single S3 client instance */
 export const s3Client = new S3Client({
-    region: "us-east-1",
-    endpoint: process.env.S3_ENDPOINT,
+    region: process.env.S3_REGION,
     credentials: {
         accessKeyId: process.env.S3_ACCESS_KEY,
         secretAccessKey: process.env.S3_SECRET_KEY,
     },
-    forcePathStyle: true,
 });
 
 //                                            ──────────── END ────────────
@@ -307,7 +306,7 @@ export class BucketWrapper {
 
             key = `${cleanPath}/${safeName}`;
 
-            // CRITICAL: always force Buffer
+            //CRITICAL: always force Buffer
             body = Buffer.isBuffer(file.data)
                 ? file.data
                 : Buffer.from(file.data);
@@ -447,6 +446,20 @@ export class BucketWrapper {
     }
 
     //                                            ──────────── END ────────────
+
+    async getSignedUrl(key, expiresIn = 300) {
+        const cmd = new GetObjectCommand({
+            Bucket: this.bucket,
+            Key: key,
+        });
+
+        return await getSignedUrl(s3Client, cmd, {
+            expiresIn,
+        });
+    }
+
+    //                                            ──────────── END ────────────
+
 
     /**
      * List files and folders under a prefix.
