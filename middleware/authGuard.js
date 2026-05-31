@@ -136,7 +136,7 @@ export async function authGuard(req, res, next) {
         }
 
         req.userId = userId;
-        req.bucket = 'bucketName'
+        req.bucket = 'qmma-demo-bucket'
 
         // NOTE: We inject the database name into the context here so that it can be accessed in any service or
         //  controller down the line without needing to pass it through each function. This is especially useful for

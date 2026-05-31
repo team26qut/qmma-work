@@ -17,4 +17,12 @@ export default defineConfig({
             input: resolve(__dirname, 'index.html'), // points to the actual file
         },
     },
+    server: {
+        proxy: {
+            '/api': {
+                target: 'http://localhost:5001',
+                changeOrigin: true,
+            },
+        },
+    },
 });

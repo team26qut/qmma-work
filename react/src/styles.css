@@ -6,15 +6,26 @@
 }
 
 :root {
-    --bg: #0f1117;
-    --surface: #1a1d27;
-    --border: #2a2d3a;
-    --text: #e1e4ed;
-    --text-muted: #8b8fa3;
+    --bg: #f7f8fc;
+    --surface: #ffffff;
+    --border: #e5e7eb;
+    --text: #111827;
+    --text-muted: #0a0b0b;
     --accent: #3b82f6;
     --accent-hover: #2563eb;
     --error: #ef4444;
     --nav-height: 56px;
+}
+
+html[data-theme="dark"] {
+    --bg: #0f1117;
+    --surface: #12141d;
+    --border: #2a2f3a;
+    --text: #e5e7eb;
+    --text-muted: #9aa4b2;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --error: #ef4444;
 }
 
 body {
@@ -742,11 +753,16 @@ body {
     margin-left: 0.6rem;
     font-size: 0.8rem;
     font-weight: 600;
-    background: rgba(59, 130, 246, 0.12);
-    color: #60a5fa;
+    background: rgba(61, 134, 253, 0.27);
+    color: #0173ff;
     padding: 0.2rem 0.55rem;
     border-radius: 20px;
     vertical-align: middle;
+}
+
+:root[data-theme="dark"] .af-total-badge{
+    background: rgba(59, 130, 246, 0.12);
+    color: #60a5fa;
 }
 
 /* ── Table container ── */
@@ -781,7 +797,7 @@ body {
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--text-muted);
-    background: #12141d;
+    background: #dbeafe;
     border-bottom: 2px solid var(--border);
     border-right: 1px solid var(--border);
     user-select: none;
@@ -790,14 +806,22 @@ body {
     white-space: nowrap;
 }
 
+html[data-theme="dark"] .af-th {
+    background: #12141d;
+}
+
 .af-th:last-child { border-right: none; }
 
 .af-th-num {
     width: 46px;
     min-width: 46px;
     text-align: right;
-    color: rgba(139, 143, 163, 0.5);
+    color: rgba(100, 116, 139, 1.0);
     font-size: 0.65rem;
+}
+
+html[data-theme="dark"] .af-th-num {
+    color: rgba(139, 143, 163, 0.5);
 }
 
 /* ── Rows ── */
@@ -832,11 +856,14 @@ body {
 .af-td:last-child { border-right: none; }
 
 .af-td-num {
-    color: rgba(139, 143, 163, 0.45);
+    color: #1d4ed8;
     font-size: 0.72rem;
     text-align: right;
     font-variant-numeric: tabular-nums;
     width: 46px;
+}
+html[data-theme="dark"] .af-td-num {
+    color: rgba(139, 143, 163, 0.45);
 }
 
 .af-cell {
@@ -856,6 +883,10 @@ body {
 /* ── Expanded detail row ── */
 .af-detail-row td {
     padding: 0;
+    /*border-bottom: 2px solid var(--accent);*/
+}
+
+html[data-theme="dark"].af-detail-row td {
     border-bottom: 2px solid var(--accent);
 }
 
@@ -865,6 +896,13 @@ body {
 
 .af-detail-panel {
     padding: 1.25rem 1.5rem 1.5rem;
+    /*background: rgba(10, 13, 20, 0.7);*/
+    background: rgba(218, 218, 218, 0.7);
+    /*border-top: 1px solid rgba(59, 130, 246, 0.25);*/
+    border: 2px solid rgba(85, 136, 218, 0.87);
+}
+
+:root[data-theme="dark"] .af-detail-panel {
     background: rgba(10, 13, 20, 0.7);
     border-top: 1px solid rgba(59, 130, 246, 0.25);
 }
@@ -1021,6 +1059,10 @@ body {
 }
 
 .af-page-count {
+    color: rgba(39, 39, 39, 0.69);
+}
+
+[data-theme="dark"] .af-page-count {
     color: rgba(139, 143, 163, 0.6);
 }
 
@@ -1529,8 +1571,8 @@ body {
 }
 
 .docs-inline-code {
-    background: rgba(59, 130, 246, 0.12);
-    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.25);
+    color: #0f4786;
     padding: 0.15em 0.45em;
     border-radius: 4px;
     font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
@@ -1539,7 +1581,7 @@ body {
 
 /* ── Method Signature ── */
 .docs-method {
-    background: rgba(59, 130, 246, 0.06);
+    background: rgba(59, 130, 246, 0.20);
     border: 1px solid rgba(59, 130, 246, 0.2);
     border-radius: 8px;
     padding: 0.9rem 1rem;
@@ -1549,9 +1591,22 @@ body {
 .docs-method-sig {
     font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
     font-size: 0.88rem;
-    color: #93c5fd;
+    color: #3493ff;
     font-weight: 600;
     word-break: break-all;
+}
+
+:root[data-theme="dark"] .docs-inline-code {
+    background: rgba(59, 130, 246, 0.12);
+    color: #93c5fd;
+}
+
+:root[data-theme="dark"] .docs-method {
+    background: rgba(59, 130, 246, 0.06);
+}
+
+:root[data-theme="dark"] .docs-method-sig {
+    color: #93c5fd;
 }
 
 .docs-method-returns {
@@ -1585,7 +1640,7 @@ body {
 .docs-callout-info {
     background: rgba(59, 130, 246, 0.08);
     border: 1px solid rgba(59, 130, 246, 0.25);
-    color: #93c5fd;
+    color: #3493ff;
 }
 
 .docs-callout-warn {
@@ -1661,4 +1716,230 @@ body {
         display: block;
         overflow-x: auto;
     }
+}
+
+/* Test */
+.toggle-switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* outer switch container */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+/* hide checkbox */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* slider background */
+.slider {
+    position:absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(85, 136, 218, 0.25);
+    border: 1px solid rgba(85, 136, 218, 0.25);
+    transition: 0.3s;
+    border-radius: 26px;
+}
+
+/* knob */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+/* checked state */
+.switch input:checked + .slider {
+    background-color: rgba(85, 118, 218, 0.9);
+}
+
+.switch input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+/* MEDIA STUFF SORRY PATCHED TOGETHER :/*/
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 128px);
+    gap: 8px;
+}
+
+.media-item {
+    position: relative;
+    width: 128px;
+    height: 128px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #f0f0f0;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.media-fallback {
+    font-size: 10px;
+    padding: 4px;
+    text-align: center;
+    word-break: break-word;
+    line-height: 1.2;
+}
+
+.media-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.media-content img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.media-remove {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+
+    border: none;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+
+    font-size: 12px;
+    line-height: 18px;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.media-remove:hover {
+    background: rgba(255, 0, 0, 0.85);
+}
+
+.media-item:hover::after {
+    content: attr(data-name);
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    font-size: 10px;
+    padding: 2px 4px;
+
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.delete-form {
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #eee;
+    max-width: 420px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    font-family: inherit;
+}
+
+/* text block */
+.delete-form p {
+    margin: 0 0 0.75rem 0;
+    line-height: 1.4;
+    color: #333;
+}
+
+/* error message */
+.delete-form .error-text {
+    margin-top: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: #ffe8e8;
+    border: 1px solid #ffcccc;
+    color: #b00020;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+/* button row */
+.delete-form > div:last-child {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+/* cancel button */
+.delete-form button:first-child {
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: #f9f9f9;
+    color: #333;
+    cursor: pointer;
+    transition: background 0.15s ease, border 0.15s ease;
+}
+
+.delete-form button:first-child:hover:not(:disabled) {
+    background: #f0f0f0;
+    border-color: #ccc;
+}
+
+/* danger button */
+.delete-form .danger-button {
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    border: none;
+    background: #d64545;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.delete-form .danger-button:hover:not(:disabled) {
+    background: #b83434;
+}
+
+.delete-form .danger-button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.delete-form .danger-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }

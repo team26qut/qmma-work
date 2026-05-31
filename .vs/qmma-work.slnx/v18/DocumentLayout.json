@@ -1,0 +1,499 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\pages\\Artifacts.jsx||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:react\\src\\pages\\Artifacts.jsx||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\routes\\artifacts.js||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:routes\\artifacts.js||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\s3Service.js||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:services\\s3Service.js||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\styles.css||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:react\\src\\styles.css||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\coreServices.js||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:services\\coreServices.js||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\templateService.js||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:services\\templateService.js||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\databaseService.js||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:services\\databaseService.js||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\routes\\user.js||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:routes\\user.js||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\userService.js||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:services\\userService.js||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\pages\\Login.jsx||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:react\\src\\pages\\Login.jsx||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\documentation\\swagger-output.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:documentation\\swagger-output.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\documentation\\openapi.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:documentation\\openapi.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\documentation\\swagger.js||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:documentation\\swagger.js||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\app.js||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:app.js||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\routes\\files.js||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:routes\\files.js||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\routes\\template.js||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:routes\\template.js||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\App.jsx||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:react\\src\\App.jsx||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\pages\\Upload.jsx||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:react\\src\\pages\\Upload.jsx||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\types\\services.d.ts||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:types\\services.d.ts||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\responseService.js||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:services\\responseService.js||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\encryptionService.js||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:services\\encryptionService.js||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\pages\\Profile.jsx||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:react\\src\\pages\\Profile.jsx||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\components\\Nav.jsx||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:react\\src\\components\\Nav.jsx||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\public\\stylesheets\\style.css||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:public\\stylesheets\\style.css||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\package.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:package.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\package-lock.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:package-lock.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\vite.config.js||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:react\\vite.config.js||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\index.html||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:react\\index.html||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 66,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Artifacts.jsx",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\pages\\Artifacts.jsx",
+              "RelativeDocumentMoniker": "react\\src\\pages\\Artifacts.jsx",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\pages\\Artifacts.jsx",
+              "RelativeToolTip": "react\\src\\pages\\Artifacts.jsx",
+              "ViewState": "AgIAAEEAAAAAAAAAAADgv5wAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-05-13T04:18:16.928Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "coreServices.js",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\coreServices.js",
+              "RelativeDocumentMoniker": "services\\coreServices.js",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\coreServices.js",
+              "RelativeToolTip": "services\\coreServices.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-27T12:15:20.652Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "s3Service.js",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\s3Service.js",
+              "RelativeDocumentMoniker": "services\\s3Service.js",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\s3Service.js",
+              "RelativeToolTip": "services\\s3Service.js",
+              "ViewState": "AgIAACIBAAAAAAAAAAAAACkBAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-13T06:01:01.794Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "user.js",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\routes\\user.js",
+              "RelativeDocumentMoniker": "routes\\user.js",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\routes\\user.js",
+              "RelativeToolTip": "routes\\user.js",
+              "ViewState": "AgIAAAIBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-27T04:10:14.288Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "app.js",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\app.js",
+              "RelativeDocumentMoniker": "app.js",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\app.js",
+              "RelativeToolTip": "app.js",
+              "ViewState": "AgIAACoAAAAAAAAAAAAtwDwAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-13T11:43:21.847Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "databaseService.js",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\databaseService.js",
+              "RelativeDocumentMoniker": "services\\databaseService.js",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\databaseService.js",
+              "RelativeToolTip": "services\\databaseService.js",
+              "ViewState": "AgIAAHYEAAAAAAAAAIAwwJgEAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-13T01:39:02.607Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "swagger-output.json",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\documentation\\swagger-output.json",
+              "RelativeDocumentMoniker": "documentation\\swagger-output.json",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\documentation\\swagger-output.json",
+              "RelativeToolTip": "documentation\\swagger-output.json",
+              "ViewState": "AgIAALYAAAAAAAAAAAAjwNcAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-14T00:41:40.598Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "App.jsx",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\App.jsx",
+              "RelativeDocumentMoniker": "react\\src\\App.jsx",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\App.jsx",
+              "RelativeToolTip": "react\\src\\App.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-05-13T09:29:00.004Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Upload.jsx",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\pages\\Upload.jsx",
+              "RelativeDocumentMoniker": "react\\src\\pages\\Upload.jsx",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\pages\\Upload.jsx",
+              "RelativeToolTip": "react\\src\\pages\\Upload.jsx",
+              "ViewState": "AgIAAKgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-05-13T09:29:11.771Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Login.jsx",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\pages\\Login.jsx",
+              "RelativeDocumentMoniker": "react\\src\\pages\\Login.jsx",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\pages\\Login.jsx",
+              "RelativeToolTip": "react\\src\\pages\\Login.jsx",
+              "ViewState": "AgIAABcAAAAAAAAAAAD4v0kAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-05-13T00:11:44.558Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "responseService.js",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\responseService.js",
+              "RelativeDocumentMoniker": "services\\responseService.js",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\responseService.js",
+              "RelativeToolTip": "services\\responseService.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-13T09:41:06.552Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "files.js",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\routes\\files.js",
+              "RelativeDocumentMoniker": "routes\\files.js",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\routes\\files.js",
+              "RelativeToolTip": "routes\\files.js",
+              "ViewState": "AgIAAJcAAAAAAAAAAAASwKMAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-13T09:25:48.58Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "openapi.json",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\documentation\\openapi.json",
+              "RelativeDocumentMoniker": "documentation\\openapi.json",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\documentation\\openapi.json",
+              "RelativeToolTip": "documentation\\openapi.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAABKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-13T00:23:44.72Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "templateService.js",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\templateService.js",
+              "RelativeDocumentMoniker": "services\\templateService.js",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\templateService.js",
+              "RelativeToolTip": "services\\templateService.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-13T09:41:09.423Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "swagger.js",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\documentation\\swagger.js",
+              "RelativeDocumentMoniker": "documentation\\swagger.js",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\documentation\\swagger.js",
+              "RelativeToolTip": "documentation\\swagger.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-14T00:41:39.568Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "userService.js",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\userService.js",
+              "RelativeDocumentMoniker": "services\\userService.js",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\userService.js",
+              "RelativeToolTip": "services\\userService.js",
+              "ViewState": "AgIAAMMEAAAAAAAAAIAwwPMEAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-14T02:27:20.276Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "services.d.ts",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\types\\services.d.ts",
+              "RelativeDocumentMoniker": "types\\services.d.ts",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\types\\services.d.ts",
+              "RelativeToolTip": "types\\services.d.ts",
+              "ViewState": "AgIAABYAAAAAAAAAAAAlwC4AAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-05-13T09:24:04.505Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "template.js",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\routes\\template.js",
+              "RelativeDocumentMoniker": "routes\\template.js",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\routes\\template.js",
+              "RelativeToolTip": "routes\\template.js",
+              "ViewState": "AgIAAGIAAAAAAAAAAAAYwHMAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-13T11:44:31.964Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Profile.jsx",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\pages\\Profile.jsx",
+              "RelativeDocumentMoniker": "react\\src\\pages\\Profile.jsx",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\pages\\Profile.jsx",
+              "RelativeToolTip": "react\\src\\pages\\Profile.jsx",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-05-13T04:22:31.916Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "encryptionService.js",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\encryptionService.js",
+              "RelativeDocumentMoniker": "services\\encryptionService.js",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\services\\encryptionService.js",
+              "RelativeToolTip": "services\\encryptionService.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-13T01:32:24.797Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "style.css",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\public\\stylesheets\\style.css",
+              "RelativeDocumentMoniker": "public\\stylesheets\\style.css",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\public\\stylesheets\\style.css",
+              "RelativeToolTip": "public\\stylesheets\\style.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-05-13T03:23:21.835Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "package.json",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\package.json",
+              "RelativeDocumentMoniker": "package.json",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\package.json",
+              "RelativeToolTip": "package.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-13T01:47:32.591Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Nav.jsx",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\components\\Nav.jsx",
+              "RelativeDocumentMoniker": "react\\src\\components\\Nav.jsx",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\components\\Nav.jsx",
+              "RelativeToolTip": "react\\src\\components\\Nav.jsx",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAAwKQAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-05-13T01:17:48.706Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "package-lock.json",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\package-lock.json",
+              "RelativeDocumentMoniker": "package-lock.json",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\package-lock.json",
+              "RelativeToolTip": "package-lock.json",
+              "ViewState": "AgIAACcBAAAAAAAAAAAmwCoBAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-13T01:17:41.102Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "vite.config.js",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\vite.config.js",
+              "RelativeDocumentMoniker": "react\\vite.config.js",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\vite.config.js",
+              "RelativeToolTip": "react\\vite.config.js",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAIwBsAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-13T00:18:08.507Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\index.html",
+              "RelativeDocumentMoniker": "react\\index.html",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\index.html",
+              "RelativeToolTip": "react\\index.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-05-13T00:09:51.513Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 66,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "styles.css",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\styles.css",
+              "RelativeDocumentMoniker": "react\\src\\styles.css",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\react\\src\\styles.css",
+              "RelativeToolTip": "react\\src\\styles.css",
+              "ViewState": "AgIAAD4HAAAAAAAAAADwv04HAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-05-27T01:34:51.805Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "artifacts.js",
+              "DocumentMoniker": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\routes\\artifacts.js",
+              "RelativeDocumentMoniker": "routes\\artifacts.js",
+              "ToolTip": "C:\\Users\\Mason\\source\\repos\\team26qut\\qmma-work\\routes\\artifacts.js",
+              "RelativeToolTip": "routes\\artifacts.js",
+              "ViewState": "AgIAAKcAAAAAAAAAAAAAAKUAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-27T13:36:10.709Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
